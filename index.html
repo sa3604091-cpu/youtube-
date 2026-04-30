@@ -240,9 +240,10 @@
 
     window.onload = () => {
         const local = document.getElementById("localVideo");
-        local.src = "v3"; 
+        // التعديل هنا: إضافة الامتداد .mp4 ليتطابق مع ملف GitHub الخاص بك
+        local.src = "v3.mp4"; 
         local.style.display = "block";
-        local.play();
+        local.play().catch(e => console.log("Auto-play blocked"));
     };
 </script>
 </body>
