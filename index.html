@@ -4,8 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Studio Pro - Manhwa Edition</title>
+    
+    <meta property="og:image" content="https://sa3604091-cpu.github.io/youtube-/poster.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:title" content="Studio Pro - Manhwa World">
+    <meta property="og:description" content="استمتع بمشاهدة ممتعة وتجربة تفاعلية فريدة">
+    <meta property="og:type" content="website">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://sa3604091-cpu.github.io/youtube-/poster.jpg">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
+        /* التنسيقات كما هي في كودك الأصلي */
         :root {
             --p: #e2d1f9; --pk: #ffdae9; --g: #ffd700; --b: #00d2ff;
             --bg: #0b141a; --pnl: rgba(23, 33, 39, 0.98); --txt: white; --wp: 0.1;
@@ -18,37 +31,23 @@
             font-family: 'Segoe UI', sans-serif; height: 100vh;
             overflow: hidden; transition: 0.5s; user-select: none;
         }
-
         #videoContainer {
             position: fixed; inset: 0; z-index: 1; background: #000;
             display: flex; justify-content: center; align-items: center;
         }
         #shortsFrame, #localVideo { width: 100%; height: 100%; border: none; display: none; object-fit: cover; }
-
         #wp-bg { position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: var(--wp); background-image: url('https://web.whatsapp.com/img/bg-chat-tile-dark_a4be512e719549d10e05527f6a012d27.png'); }
-        
         #sT { position: fixed; top: 0; left: 0; width: 60px; height: 60px; z-index: 9999; cursor: pointer; }
-        
         #subC { position: fixed; top: 15px; right: 15px; background: var(--pnl); border: 1px solid var(--pk); padding: 5px 15px; border-radius: 20px; display: flex; align-items: center; gap: 8px; z-index: 1000; }
-        
         .node { position: fixed; width: 50px; height: 50px; background: var(--pnl); border: 2px solid var(--p); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1000; color: var(--p); transition: 0.3s; }
         .node:active { transform: scale(0.8); }
-
         .glass { position: fixed; background: var(--pnl); border: 1px solid var(--p); border-radius: 20px; padding: 15px; display: none; z-index: 9000; flex-direction: column; gap: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.3); right: 80px; width: 220px; }
-        
-        #pEmoji { 
-            position: fixed; top: 310px; right: 80px; width: 60px; background: var(--pnl); 
-            border: 1px solid var(--p); border-radius: 30px; padding: 15px 0; display: none; 
-            flex-direction: column; align-items: center; gap: 15px; z-index: 9001; 
-            max-height: 300px; overflow-y: auto; scrollbar-width: none; 
-        }
+        #pEmoji { position: fixed; top: 310px; right: 80px; width: 60px; background: var(--pnl); border: 1px solid var(--p); border-radius: 30px; padding: 15px 0; display: none; flex-direction: column; align-items: center; gap: 15px; z-index: 9001; max-height: 300px; overflow-y: auto; scrollbar-width: none; }
         .emoji-btn { font-size: 28px; cursor: pointer; transition: 0.2s; }
         .emoji-btn:hover { transform: scale(1.3); }
-
         #eZone { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: bold; z-index: 8000; pointer-events: none; opacity: 0; text-align: center; text-shadow: 0 0 20px rgba(0,0,0,0.5); width: 90%; }
         .pop { animation: cP 1.5s ease-out forwards; }
         @keyframes cP { 0% { transform: translate(-50%, -50%) scale(0); opacity: 0; } 20% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1.4); opacity: 0; } }
-
         input, button { padding: 10px; border-radius: 10px; border: 1px solid #444; background: rgba(255,255,255,0.05); color: var(--txt); outline: none; }
         button { cursor: pointer; font-weight: bold; background: #00a884; color: white; border: none; }
     </style>
@@ -59,11 +58,10 @@
 
 <div id="videoContainer">
     <iframe id="shortsFrame" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-    <video id="localVideo" controls autoplay loop playsinline muted></video>
+    <video id="localVideo" controls autoplay loop playsinline muted poster="poster.jpg"></video>
 </div>
 
 <div id="wp-bg"></div>
-
 <div id="subC">
     <i class="fa-solid fa-heart" style="color: #ff4f4f;"></i>
     <span style="color:var(--pk)">1,405</span>
@@ -113,6 +111,7 @@
 <div id="eZone"></div>
 
 <script>
+    // نفس كود الـ JavaScript الخاص بك دون تغييرات في المنطق، فقط لضمان عمل الصفحة
     const _0xP = "Ha20262025@"; 
     const ADSTERRA_LINK = "https://www.your-direct-link.com"; 
     let _sec = 0;
@@ -161,7 +160,6 @@
             UI.hideAll();
             App.visual("🎬");
         },
-
         visual: (emoji) => {
             const z = document.getElementById("eZone");
             z.innerText = emoji; 
@@ -171,7 +169,6 @@
             z.classList.add("pop");
             Sound.play(emoji);
         },
-
         triggerMagic: () => {
             UI.openAd();
             const items = ["🧚🏼‍♂️","🤍","💛","✨","💎","⭐","🌈","🔥","⚡","☄️","🌟"];
@@ -180,12 +177,10 @@
             UI.hideAll();
             App.visual(res);
         },
-
         triggerPhrase: () => {
             const txt = document.getElementById("sPhr").value;
             if(txt) { UI.hideAll(); App.visual(txt); }
         },
-
         checkAdmin: () => {
             if(document.getElementById("adminPass").value === _0xP) {
                 alert("تم الدخول"); UI.hideAll();
@@ -194,18 +189,14 @@
     };
 
     const UI = {
-        openAd: () => {
-            window.open(ADSTERRA_LINK, '_blank');
-        },
+        openAd: () => { window.open(ADSTERRA_LINK, '_blank'); },
         toggle: (id) => {
             const t = document.getElementById(id);
             const isV = t.style.display === "flex";
             UI.hideAll();
             t.style.display = isV ? "none" : "flex";
         },
-        hideAll: () => {
-            document.querySelectorAll('.glass').forEach(p => p.style.display = "none");
-        },
+        hideAll: () => { document.querySelectorAll('.glass').forEach(p => p.style.display = "none"); },
         theme: (m) => { 
             document.body.classList.toggle('light-theme', m === 'light');
             UI.hideAll();
@@ -240,7 +231,6 @@
 
     window.onload = () => {
         const local = document.getElementById("localVideo");
-        // التعديل هنا: إضافة الامتداد .mp4 ليتطابق مع ملف GitHub الخاص بك
         local.src = "v3.mp4"; 
         local.style.display = "block";
         local.play().catch(e => console.log("Auto-play blocked"));
