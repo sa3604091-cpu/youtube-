@@ -1,240 +1,128 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Studio Pro - Manhwa Edition</title>
-    
-    <meta property="og:image" content="https://sa3604091-cpu.github.io/youtube-/poster.jpg">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:title" content="Studio Pro - Manhwa World">
-    <meta property="og:description" content="استمتع بمشاهدة ممتعة وتجربة تفاعلية فريدة">
-    <meta property="og:type" content="website">
-    
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://sa3604091-cpu.github.io/youtube-/poster.jpg">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        /* التنسيقات كما هي في كودك الأصلي */
-        :root {
-            --p: #e2d1f9; --pk: #ffdae9; --g: #ffd700; --b: #00d2ff;
-            --bg: #0b141a; --pnl: rgba(23, 33, 39, 0.98); --txt: white; --wp: 0.1;
-        }
-        .light-theme {
-            --bg: #f0f2f5; --pnl: rgba(255, 255, 255, 0.95); --txt: #111b21; --p: #6a5acd; --wp: 0.4;
-        }
-        body {
-            margin: 0; background: var(--bg); color: var(--txt);
-            font-family: 'Segoe UI', sans-serif; height: 100vh;
-            overflow: hidden; transition: 0.5s; user-select: none;
-        }
-        #videoContainer {
-            position: fixed; inset: 0; z-index: 1; background: #000;
-            display: flex; justify-content: center; align-items: center;
-        }
-        #shortsFrame, #localVideo { width: 100%; height: 100%; border: none; display: none; object-fit: cover; }
-        #wp-bg { position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: var(--wp); background-image: url('https://web.whatsapp.com/img/bg-chat-tile-dark_a4be512e719549d10e05527f6a012d27.png'); }
-        #sT { position: fixed; top: 0; left: 0; width: 60px; height: 60px; z-index: 9999; cursor: pointer; }
-        #subC { position: fixed; top: 15px; right: 15px; background: var(--pnl); border: 1px solid var(--pk); padding: 5px 15px; border-radius: 20px; display: flex; align-items: center; gap: 8px; z-index: 1000; }
-        .node { position: fixed; width: 50px; height: 50px; background: var(--pnl); border: 2px solid var(--p); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1000; color: var(--p); transition: 0.3s; }
-        .node:active { transform: scale(0.8); }
-        .glass { position: fixed; background: var(--pnl); border: 1px solid var(--p); border-radius: 20px; padding: 15px; display: none; z-index: 9000; flex-direction: column; gap: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.3); right: 80px; width: 220px; }
-        #pEmoji { position: fixed; top: 310px; right: 80px; width: 60px; background: var(--pnl); border: 1px solid var(--p); border-radius: 30px; padding: 15px 0; display: none; flex-direction: column; align-items: center; gap: 15px; z-index: 9001; max-height: 300px; overflow-y: auto; scrollbar-width: none; }
-        .emoji-btn { font-size: 28px; cursor: pointer; transition: 0.2s; }
-        .emoji-btn:hover { transform: scale(1.3); }
-        #eZone { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: bold; z-index: 8000; pointer-events: none; opacity: 0; text-align: center; text-shadow: 0 0 20px rgba(0,0,0,0.5); width: 90%; }
-        .pop { animation: cP 1.5s ease-out forwards; }
-        @keyframes cP { 0% { transform: translate(-50%, -50%) scale(0); opacity: 0; } 20% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1.4); opacity: 0; } }
-        input, button { padding: 10px; border-radius: 10px; border: 1px solid #444; background: rgba(255,255,255,0.05); color: var(--txt); outline: none; }
-        button { cursor: pointer; font-weight: bold; background: #00a884; color: white; border: none; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مغامرة SION | تعلّم الإنجليزية</title>
+<style>
+:root{--ink:#182344;--muted:#65708d;--blue:#4567e8;--purple:#8057d8;--mint:#dff8ee;--yellow:#fff2bf;--pink:#ffe2ec;--bg:#f5f7ff;--white:#fff;--shadow:0 12px 35px #25366b12}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f4f7ff,#fbf5ff);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(115deg,#405fe0,#8656d8);color:white;padding:25px 18px 30px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:180px;height:180px;border:25px solid #ffffff18;border-radius:50%;left:-45px;top:-65px}
+.top{max-width:980px;margin:auto;position:relative;z-index:1}.tag{font-size:12px;background:#ffffff25;padding:7px 12px;border-radius:30px;display:inline-block}
+h1{font-size:clamp(27px,5vw,42px);margin:15px 0 7px}header p{margin:0;line-height:1.8;color:#f0edff}
+main{max-width:980px;margin:20px auto;padding:0 14px 35px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{border:0;border-radius:14px;padding:12px 17px;background:white;color:var(--ink);font-weight:bold;box-shadow:var(--shadow);cursor:pointer}.tab.active{background:var(--ink);color:white}
+.panel{display:none}.panel.active{display:block}
+.card{background:white;border-radius:22px;padding:20px;margin:14px 0;box-shadow:var(--shadow);border:1px solid #edf0fa}
+h2{font-size:22px;margin:0 0 12px}h3{margin:8px 0;font-size:18px}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sound{padding:17px;border-radius:18px;min-height:170px}.sound.voiced{background:var(--mint)}.sound.sh{background:var(--pink)}
+.big{font-size:30px;font-weight:900;direction:ltr;text-align:center;margin:9px 0}.sub{text-align:center;color:var(--muted);font-size:13px}
+.visual{height:94px;display:flex;align-items:center;justify-content:center;gap:12px}
+.wordgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.word{background:#f8f9ff;border:1px solid #e9edff;border-radius:16px;padding:12px;text-align:center}
+.word .en{font-size:21px;font-weight:bold;direction:ltr}.word .ar{font-size:13px;color:var(--muted);margin-top:5px}
+.word button,.action{border:0;background:#e9edff;color:#3049bb;border-radius:10px;padding:8px 11px;margin-top:9px;cursor:pointer;font-weight:bold}
+.note{background:var(--yellow);padding:14px;border-radius:15px;line-height:1.8;margin-top:12px}
+.steps{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.chip{background:#eef0ff;color:#3549a5;border-radius:12px;padding:9px 12px;font-weight:bold;direction:ltr}
+.quizbox{background:#f7f8ff;padding:18px;border-radius:18px;text-align:center}.question{font-size:24px;font-weight:bold;direction:ltr;margin:14px}.choices{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.choice{border:2px solid #dce2ff;background:white;padding:12px 18px;border-radius:13px;font-weight:bold;cursor:pointer}.choice:hover{border-color:var(--blue)}.feedback{min-height:30px;margin:12px;font-weight:bold}
+.progress{height:10px;background:#e9edfa;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#39b98c,#4d6be8);transition:.3s}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+svg{max-width:100%}
+@media(max-width:600px){.rule{grid-template-columns:1fr}.sound{min-height:145px}.card{padding:16px}.tab{flex:1}}
+</style>
 </head>
-<body class="dark-theme">
+<body>
+<header><div class="top">
+<span class="tag">🌟 English mini-adventure</span>
+<h1>مغامرة SION</h1>
+<p>هيا نكتشف صوت نهاية الكلمة، ونسمعها، ونلعب حتى نتقنها!</p>
+</div></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="learn">📚 تعلّم القاعدة</button>
+<button class="tab" data-tab="words">🖼️ كلمات بالصور</button>
+<button class="tab" data-tab="game">🎮 اختبر نفسك</button>
+</nav>
 
-<div id="sT"></div> 
-
-<div id="videoContainer">
-    <iframe id="shortsFrame" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-    <video id="localVideo" controls autoplay loop playsinline muted poster="poster.jpg"></video>
+<section id="learn" class="panel active">
+<div class="card">
+<h2>👂 عندنا صوتان مشهوران لنهاية SION</h2>
+<div class="rule">
+<div class="sound voiced">
+<div class="visual">
+<svg viewBox="0 0 130 90" width="130" aria-label="طفلة تتحدث"><circle cx="65" cy="28" r="19" fill="#f4c7a1"/><path d="M45 27 Q44 2 67 8 Q88 8 85 29" fill="#533b32"/><path d="M37 88 Q38 49 65 49 Q92 49 94 88" fill="#4e76e8"/><path d="M57 35 Q65 42 73 35" stroke="#8b4e4e" stroke-width="2" fill="none"/><path d="M90 12 Q110 2 116 18" stroke="#8057d8" stroke-width="3" fill="none"/><path d="M108 7 L117 18 L104 20" fill="none" stroke="#8057d8" stroke-width="3"/></svg>
 </div>
-
-<div id="wp-bg"></div>
-<div id="subC">
-    <i class="fa-solid fa-heart" style="color: #ff4f4f;"></i>
-    <span style="color:var(--pk)">1,405</span>
+<div class="big">/ʒən/</div><div class="sub">صوت قريب من «ژَن»</div>
+<h3 style="text-align:center">مثل: Television</h3>
 </div>
-
-<div style="display:flex; flex-direction:column; gap:10px;">
-    <div class="node" style="top:70px; right:20px" onclick="UI.toggle('pSettings')"><i class="fas fa-video"></i></div>
-    <div class="node" style="top:130px; right:20px" onclick="UI.toggle('pFilter')"><i class="fas fa-wand-magic-sparkles"></i></div>
-    <div class="node" style="top:190px; right:20px; color:var(--g); border-color:var(--g)" onclick="UI.toggle('pMagic')"><i class="fas fa-wand-sparkles"></i></div>
-    <div class="node" style="top:250px; right:20px; color:var(--b); border-color:var(--b)" onclick="UI.toggle('pPhr')"><i class="fas fa-comment-dots"></i></div>
-    <div class="node" style="top:310px; right:20px" onclick="UI.toggle('pEmoji')"><i class="fa-solid fa-face-smile"></i></div>
+<div class="sound sh">
+<div class="visual">
+<svg viewBox="0 0 130 90" width="130" aria-label="طفل يهمس"><circle cx="58" cy="29" r="19" fill="#f4c7a1"/><path d="M39 27 Q39 5 60 8 Q80 8 78 29" fill="#533b32"/><path d="M30 88 Q31 49 58 49 Q85 49 86 88" fill="#e77b9d"/><path d="M50 36 Q58 41 66 36" stroke="#8b4e4e" stroke-width="2" fill="none"/><path d="M84 28 q13 -9 22 0 M88 38 q12 -7 20 0" stroke="#d85b88" stroke-width="3" fill="none"/></svg>
 </div>
-
-<div id="pSettings" class="glass" style="top:70px">
-    <label>رابط يوتيوب أو اسم ملف الفيديو:</label>
-    <input type="text" id="ytUrl" placeholder="مثال: v.mp4 أو رابط يوتيوب">
-    <button onclick="App.applyMedia()">تشغيل الآن 🎬</button>
+<div class="big">/ʃən/</div><div class="sub">صوت «شَن»</div>
+<h3 style="text-align:center">مثل: Mission</h3>
 </div>
-
-<div id="pFilter" class="glass" style="top:130px">
-    <button onclick="UI.theme('dark')">🌙 ثيم ليلي</button>
-    <button onclick="UI.theme('light')">☀️ ثيم نهاري</button>
-    <button onclick="UI.filter('hue-rotate(280deg)')">🌸 ثيم وردي</button>
-    <button onclick="UI.filter('none')">❌ إلغاء الفلاتر</button>
 </div>
-
-<div id="pMagic" class="glass" style="top:190px">
-    <label>عدد العناصر السحرية:</label>
-    <input type="number" id="emojiCount" value="5" max="15">
-    <button onclick="App.triggerMagic()">إطلاق السحر 🧚🏼‍♂️</button>
+<div class="note"><b>تذكّر:</b> لا يكفي أن ننظر إلى الحرف المتحرك قبل SION لنحدد الصوت دائمًا. توجد أنماط شائعة، لكن توجد كلمات يجب حفظ نطقها. استمع إلى الكلمة وتدرّب عليها.</div>
 </div>
-
-<div id="pPhr" class="glass" style="top:250px">
-    <input type="text" id="sPhr" placeholder="اكتب رسالة للشاشة...">
-    <button onclick="App.triggerPhrase()">🔔 إرسال الآن</button>
+<div class="card">
+<h2>🔎 كيف أميّز؟</h2>
+<div class="steps"><span class="chip">Television</span><span>←</span><span class="chip">/ʒən/</span></div>
+<div class="steps"><span class="chip">Mission</span><span>←</span><span class="chip">/ʃən/</span></div>
+<p style="line-height:1.9;color:var(--muted)">في كلمات كثيرة تنتهي بـ <b>SION</b> يكون الصوت /ʒən/، بينما كلمات شائعة تنتهي بـ <b>SSION</b> يكون صوتها /ʃən/. هذه علامة مساعدة وليست قانونًا بلا استثناءات.</p>
 </div>
+</section>
 
-<div id="pEmoji" class="glass">
-    <div id="emojiGrid"></div>
+<section id="words" class="panel">
+<div class="card">
+<h2>🟢 كلمات بصوت /ʒən/</h2>
+<p style="color:var(--muted)">اضغط زر 🔊 لسماع الكلمة بالإنجليزية.</p>
+<div class="wordgrid" id="voicedWords"></div>
 </div>
-
-<div id="pAdmin" class="glass" style="top:70px; border-color: var(--g); z-index: 10000;">
-    <input type="password" id="adminPass" placeholder="كلمة السر...">
-    <button onclick="App.checkAdmin()">دخول 🚀</button>
+<div class="card">
+<h2>🌸 كلمات بصوت /ʃən/</h2>
+<div class="wordgrid" id="shWords"></div>
 </div>
+</section>
 
-<div id="eZone"></div>
-
+<section id="game" class="panel">
+<div class="card">
+<h2>🏆 لعبة صائد الأصوات</h2>
+<p style="color:var(--muted)">اقرأ الكلمة، ثم اختر الصوت الذي تسمعه في نهايتها.</p>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="quizbox">
+<div id="counter">السؤال 1 من 10</div>
+<div class="question" id="question">Television</div>
+<div class="choices">
+<button class="choice" onclick="answer('/ʒən/')">/ʒən/</button>
+<button class="choice" onclick="answer('/ʃən/')">/ʃən/</button>
+</div>
+<div class="feedback" id="feedback"></div>
+<button class="action" id="next" onclick="nextQuestion()" style="display:none">السؤال التالي ←</button>
+</div>
+<div id="score" style="text-align:center;font-weight:bold;margin-top:15px"></div>
+</div>
+</section>
+<footer>تعلم صغير كل يوم يصنع فرقًا كبيرًا ✨</footer>
+</main>
 <script>
-    // نفس كود الـ JavaScript الخاص بك دون تغييرات في المنطق، فقط لضمان عمل الصفحة
-    const _0xP = "Ha20262025@"; 
-    const ADSTERRA_LINK = "https://www.your-direct-link.com"; 
-    let _sec = 0;
-    let firstClick = false;
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    
-    const Sound = {
-        play: (emoji) => {
-            const now = audioCtx.currentTime;
-            const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
-            o.connect(g); g.connect(audioCtx.destination);
-            o.type = 'sine'; o.frequency.setValueAtTime(1000, now);
-            g.gain.setValueAtTime(0.1, now); g.gain.linearRampToValueAtTime(0, now + 0.1);
-            o.start(); o.stop(now + 0.1);
-        }
-    };
-
-    const App = {
-        applyMedia: () => {
-            const input = document.getElementById("ytUrl").value.trim();
-            const frame = document.getElementById("shortsFrame");
-            const local = document.getElementById("localVideo");
-            
-            UI.openAd();
-
-            if (input.includes('youtube.com') || input.includes('youtu.be') || input.length === 11) {
-                let vID = "";
-                if (input.includes('shorts/')) vID = input.split('shorts/')[1].split('?')[0];
-                else if (input.includes('v=')) vID = input.split('v=')[1].split('&')[0];
-                else if (input.includes('youtu.be/')) vID = input.split('youtu.be/')[1].split('?')[0];
-                else vID = input;
-
-                local.style.display = "none";
-                local.pause();
-                frame.style.display = "block";
-                frame.src = `https://www.youtube-nocookie.com/embed/${vID}?autoplay=1&loop=1&playlist=${vID}&rel=0&controls=1`;
-            } 
-            else if (input.length > 0) {
-                frame.style.display = "none";
-                frame.src = "";
-                local.style.display = "block";
-                local.src = input; 
-                local.play();
-            }
-
-            UI.hideAll();
-            App.visual("🎬");
-        },
-        visual: (emoji) => {
-            const z = document.getElementById("eZone");
-            z.innerText = emoji; 
-            z.style.fontSize = emoji.length > 5 ? "40px" : "150px";
-            z.classList.remove("pop"); 
-            void z.offsetWidth; 
-            z.classList.add("pop");
-            Sound.play(emoji);
-        },
-        triggerMagic: () => {
-            UI.openAd();
-            const items = ["🧚🏼‍♂️","🤍","💛","✨","💎","⭐","🌈","🔥","⚡","☄️","🌟"];
-            const count = document.getElementById('emojiCount').value;
-            const res = Array.from({length: count}, () => items[Math.floor(Math.random()*items.length)]).join('');
-            UI.hideAll();
-            App.visual(res);
-        },
-        triggerPhrase: () => {
-            const txt = document.getElementById("sPhr").value;
-            if(txt) { UI.hideAll(); App.visual(txt); }
-        },
-        checkAdmin: () => {
-            if(document.getElementById("adminPass").value === _0xP) {
-                alert("تم الدخول"); UI.hideAll();
-            } else { alert("خطأ!"); }
-        }
-    };
-
-    const UI = {
-        openAd: () => { window.open(ADSTERRA_LINK, '_blank'); },
-        toggle: (id) => {
-            const t = document.getElementById(id);
-            const isV = t.style.display === "flex";
-            UI.hideAll();
-            t.style.display = isV ? "none" : "flex";
-        },
-        hideAll: () => { document.querySelectorAll('.glass').forEach(p => p.style.display = "none"); },
-        theme: (m) => { 
-            document.body.classList.toggle('light-theme', m === 'light');
-            UI.hideAll();
-        },
-        filter: (f) => {
-            document.getElementById('videoContainer').style.filter = f;
-            UI.hideAll();
-        }
-    };
-
-    const emojis = ["💜","💌","💣","🫀","💎","😍","😂","🤣","😻","🔥","✨","⭐","🙈","🙊","🙉","❤️","💖","🌈"];
-    const grid = document.getElementById("emojiGrid");
-    emojis.forEach(e => {
-        let btn = document.createElement("div");
-        btn.className = "emoji-btn";
-        btn.innerText = e;
-        btn.onclick = () => { UI.hideAll(); App.visual(e); };
-        grid.appendChild(btn);
-    });
-
-    document.body.addEventListener('click', () => {
-        if(!firstClick) {
-            UI.openAd();
-            firstClick = true;
-        }
-    });
-
-    document.getElementById('sT').onclick = () => {
-        _sec++; if(_sec >= 5) { UI.toggle('pAdmin'); _sec = 0; }
-        setTimeout(() => _sec = 0, 2000);
-    };
-
-    window.onload = () => {
-        const local = document.getElementById("localVideo");
-        local.src = "v3.mp4"; 
-        local.style.display = "block";
-        local.play().catch(e => console.log("Auto-play blocked"));
-    };
+const voiced=[
+['Television','تلفزيون'],['Vision','رؤية'],['Decision','قرار'],['Division','تقسيم'],['Evasion','مراوغة'],['Occasion','مناسبة'],['Persuasion','إقناع'],['Explosion','انفجار'],['Conclusion','استنتاج'],['Revision','مراجعة']
+];
+const sh=[
+['Mission','مهمة'],['Passion','شغف'],['Session','جلسة'],['Discussion','مناقشة'],['Permission','إذن'],['Admission','قبول'],['Commission','عمولة / لجنة'],['Possession','امتلاك'],['Profession','مهنة'],['Confession','اعتراف'],['Expression','تعبير'],['Impression','انطباع']
+];
+function renderWords(id,arr){document.getElementById(id).innerHTML=arr.map(([en,ar])=>`<div class="word"><div class="en">${en}</div><div class="ar">${ar}</div><button onclick="speak('${en.replace(/'/g,"")}')">🔊 استمع</button></div>`).join('')}
+renderWords('voicedWords',voiced);renderWords('shWords',sh);
+function speak(word){if(!('speechSynthesis'in window)){alert('خاصية الصوت غير متاحة في هذا المتصفح');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=.82;speechSynthesis.speak(u)}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
+const questions=[['Television','/ʒən/'],['Mission','/ʃən/'],['Decision','/ʒən/'],['Passion','/ʃən/'],['Vision','/ʒən/'],['Session','/ʃən/'],['Explosion','/ʒən/'],['Discussion','/ʃən/'],['Occasion','/ʒən/'],['Permission','/ʃən/']];
+let index=0,score=0,locked=false;
+function show(){document.getElementById('question').textContent=questions[index][0];document.getElementById('counter').textContent=`السؤال ${index+1} من ${questions.length}`;document.getElementById('bar').style.width=(index/questions.length*100)+'%';document.getElementById('feedback').textContent='';document.getElementById('next').style.display='none';locked=false;speak(questions[index][0])}
+function answer(sound){if(locked)return;locked=true;let ok=sound===questions[index][1];if(ok)score++;document.getElementById('feedback').textContent=ok?'🌟 أحسنت! إجابة صحيحة':'💛 محاولة جميلة! الإجابة الصحيحة '+questions[index][1];document.getElementById('next').style.display='inline-block';document.getElementById('score').textContent='النجوم: '+score+' ⭐'}
+function nextQuestion(){index++;if(index>=questions.length){document.getElementById('question').textContent='انتهت اللعبة! 🎉';document.querySelector('.choices').style.display='none';document.getElementById('counter').textContent='النتيجة النهائية';document.getElementById('feedback').textContent=`حصلت على ${score} من ${questions.length} نجوم!`;document.getElementById('next').textContent='العب مرة أخرى';document.getElementById('next').onclick=()=>location.reload();document.getElementById('bar').style.width='100%';return}show()}
+show();
 </script>
-</body>
-</html>
+</body></html>
