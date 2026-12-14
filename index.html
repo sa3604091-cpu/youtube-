@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>عالم الأصوات | Toto English Adventure</title>
+<meta name="theme-color" content="#4969e8">
+<title>عالم الأصوات | مغامرة توتو</title>
 
 <style>
 :root{
@@ -12,7 +14,7 @@
   --blue:#4969e8;
   --purple:#895cda;
   --green:#24ae83;
-  --pink:#ffdfeb;
+  --pink:#ffe6ef;
   --yellow:#fff1c7;
   --bg:#f5f7ff;
   --white:#fff;
@@ -25,7 +27,8 @@ body{
   color:var(--ink);
   font-family:Tahoma,Arial,sans-serif;
 }
-button{font-family:inherit;cursor:pointer}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
 header{
   background:linear-gradient(120deg,#405ee0,#8b5bd8);
   color:white;
@@ -42,12 +45,7 @@ header:after{
   border-radius:50%;
   left:-65px;top:-90px;
 }
-.top{
-  max-width:1050px;
-  margin:auto;
-  position:relative;
-  z-index:1;
-}
+.top{max-width:1100px;margin:auto;position:relative;z-index:1}
 .tag{
   background:#ffffff25;
   border-radius:30px;
@@ -55,43 +53,21 @@ header:after{
   font-size:12px;
   display:inline-block;
 }
-h1{
-  font-size:clamp(28px,5vw,45px);
-  margin:15px 0 8px;
-}
+h1{font-size:clamp(28px,5vw,45px);margin:15px 0 8px}
 header p{line-height:1.9;color:#eeeaff}
-main{
-  max-width:1050px;
-  margin:20px auto;
-  padding:0 14px 40px;
-}
-.tabs{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:18px 0;
-}
+main{max-width:1100px;margin:20px auto;padding:0 14px 40px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 .tab{
-  background:white;
-  color:var(--ink);
-  border:0;
-  padding:13px 15px;
-  border-radius:14px;
-  font-weight:bold;
-  box-shadow:var(--shadow);
+  background:white;color:var(--ink);border:0;
+  padding:13px 15px;border-radius:14px;
+  font-weight:bold;box-shadow:var(--shadow);
 }
-.tab.active{
-  background:var(--ink);
-  color:white;
-}
+.tab.active{background:var(--ink);color:white}
 .panel{display:none}
 .panel.active{display:block}
 .card{
-  background:white;
-  border-radius:22px;
-  padding:20px;
-  margin:14px 0;
-  box-shadow:var(--shadow);
+  background:white;border-radius:22px;padding:20px;
+  margin:14px 0;box-shadow:var(--shadow);
   border:1px solid #edf0fa;
 }
 h2{font-size:22px;margin:0 0 12px}
@@ -100,217 +76,119 @@ p{line-height:1.9}
 .muted{color:var(--muted)}
 .hero{
   background:linear-gradient(120deg,#e6ecff,#f6eaff);
-  border-radius:22px;
-  padding:20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
+  border-radius:22px;padding:20px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;
 }
 .hero h2{font-size:27px}
-.turtle-area{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  min-width:145px;
-}
-.turtle{
-  width:135px;
-  height:125px;
-  animation:float 3s infinite ease-in-out;
-}
+.turtle-area{display:flex;flex-direction:column;align-items:center;min-width:145px}
+.turtle{width:145px;height:130px;animation:float 3s infinite ease-in-out}
 @keyframes float{
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-8px)}
 }
-.mouth{
-  transform-origin:center;
-}
-.turtle.talking .mouth{
-  animation:talk .22s infinite alternate;
-}
+.mouth{transform-origin:center}
+.turtle.talking .mouth{animation:talk .22s infinite alternate}
 @keyframes talk{
   from{transform:scaleY(.5)}
-  to{transform:scaleY(1.5)}
+  to{transform:scaleY(1.6)}
 }
 .toto-message{
-  background:white;
-  padding:11px 15px;
-  border-radius:15px;
-  text-align:center;
-  font-weight:bold;
-  max-width:210px;
-  box-shadow:var(--shadow);
-  line-height:1.7;
+  background:white;padding:11px 15px;border-radius:15px;
+  text-align:center;font-weight:bold;max-width:230px;
+  box-shadow:var(--shadow);line-height:1.7;
 }
 .btn{
-  border:0;
-  padding:12px 16px;
-  border-radius:13px;
-  font-weight:bold;
-  margin:4px;
-  background:#e9edff;
-  color:#344fbd;
+  border:0;padding:12px 16px;border-radius:13px;
+  font-weight:bold;margin:4px;background:#e9edff;color:#344fbd;
 }
 .btn.primary{background:var(--blue);color:white}
 .btn.green{background:#dcf7ec;color:#16845f}
 .btn.purple{background:#f0e6ff;color:#7946bd}
 .btn.yellow{background:#fff1c9;color:#926900}
-.btn:hover{filter:brightness(.96)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 .grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
   gap:12px;
 }
 .tile{
-  border-radius:18px;
-  padding:17px;
-  text-align:center;
-  border:1px solid #edf0fa;
-  background:#f8f9ff;
+  border-radius:18px;padding:17px;text-align:center;
+  border:1px solid #edf0fa;background:#f8f9ff;
 }
 .tile .emoji{font-size:43px}
 .tile h3{margin:9px 0}
 .tile p{font-size:13px;color:var(--muted);margin:5px 0}
 .big{
-  font-size:34px;
-  font-weight:900;
-  direction:ltr;
-  text-align:center;
-  margin:12px 0;
+  font-size:34px;font-weight:900;direction:ltr;
+  text-align:center;margin:12px 0;
 }
-.english{
-  direction:ltr;
-  text-align:center;
-  font-weight:bold;
-}
+.english{direction:ltr;text-align:center;font-weight:bold}
 .sound-card{
-  padding:18px;
-  border-radius:18px;
-  text-align:center;
-  min-height:155px;
+  padding:18px;border-radius:18px;text-align:center;min-height:155px;
 }
-.sound-card.green-bg{background:#e1f8ed}
-.sound-card.pink-bg{background:#ffe6ef}
-.sound-card.blue-bg{background:#e9edff}
-.sound-card.yellow-bg{background:#fff3d2}
+.green-bg{background:#e1f8ed}
+.pink-bg{background:#ffe6ef}
+.blue-bg{background:#e9edff}
+.yellow-bg{background:#fff3d2}
 .wordgrid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
   gap:10px;
 }
 .word{
-  background:#f8f9ff;
-  border:1px solid #e9edff;
-  border-radius:16px;
-  padding:13px;
-  text-align:center;
+  background:#f8f9ff;border:1px solid #e9edff;
+  border-radius:16px;padding:13px;text-align:center;
 }
-.word .en{
-  font-size:21px;
-  font-weight:bold;
-  direction:ltr;
-}
+.word .en{font-size:21px;font-weight:bold;direction:ltr}
 .word .ar{font-size:13px;color:var(--muted);margin:6px}
-.word .picture{font-size:35px;margin:6px}
+.word .picture{font-size:38px;margin:6px}
 .rule-box{
-  background:#f7f8ff;
-  border-radius:17px;
-  padding:16px;
-  margin:12px 0;
-  line-height:2;
+  background:#f7f8ff;border-radius:17px;
+  padding:16px;margin:12px 0;line-height:2;
 }
 .note{
-  background:var(--yellow);
-  padding:14px;
-  border-radius:15px;
-  line-height:1.9;
-  margin-top:12px;
+  background:var(--yellow);padding:14px;
+  border-radius:15px;line-height:1.9;margin-top:12px;
 }
-.steps{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:8px;
-  margin:12px 0;
-}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
 .chip{
-  background:#edf0ff;
-  border-radius:12px;
-  padding:9px 13px;
-  direction:ltr;
-  font-weight:bold;
+  background:#edf0ff;border-radius:12px;padding:9px 13px;
+  direction:ltr;font-weight:bold;
 }
-.quizbox{
-  background:#f7f8ff;
-  border-radius:20px;
-  padding:20px;
-  text-align:center;
-}
-.question{
-  font-size:30px;
-  font-weight:bold;
-  direction:ltr;
-  margin:20px;
-}
-.choices{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:10px;
-}
+.quizbox{background:#f7f8ff;border-radius:20px;padding:20px;text-align:center}
+.question{font-size:30px;font-weight:bold;direction:ltr;margin:20px}
+.choices{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
 .choice{
-  background:white;
-  border:2px solid #dce2ff;
-  padding:13px 20px;
-  border-radius:14px;
-  font-size:19px;
-  font-weight:bold;
-  direction:ltr;
+  background:white;border:2px solid #dce2ff;
+  padding:13px 20px;border-radius:14px;
+  font-size:19px;font-weight:bold;direction:ltr;
 }
 .choice:hover{background:#edf0ff}
-.feedback{
-  min-height:35px;
-  margin:14px;
-  font-weight:bold;
-}
+.choice:disabled{opacity:.6;cursor:default}
+.feedback{min-height:35px;margin:14px;font-weight:bold}
 .progress{
-  height:10px;
-  background:#e8ecfa;
-  border-radius:20px;
-  overflow:hidden;
-  margin:15px 0;
+  height:10px;background:#e8ecfa;border-radius:20px;
+  overflow:hidden;margin:15px 0;
 }
 .bar{
-  height:100%;
-  width:0;
+  height:100%;width:0;
   background:linear-gradient(90deg,#30b889,#536de8);
   transition:.3s;
 }
-.speed-control{
-  background:#f7f8ff;
-  border-radius:15px;
-  padding:14px;
-  margin:12px 0;
-}
+.speed-control{background:#f7f8ff;border-radius:15px;padding:14px;margin:12px 0}
 .speed-control label{font-weight:bold}
 .speed-control input{width:100%;margin-top:12px}
 select{
-  padding:11px;
-  border:1px solid #dce2ff;
-  border-radius:12px;
-  width:100%;
-  background:white;
-  font-family:inherit;
-  margin:8px 0;
+  padding:11px;border:1px solid #dce2ff;border-radius:12px;
+  width:100%;background:white;font-family:inherit;margin:8px 0;
 }
-footer{
-  text-align:center;
-  padding:15px;
-  color:var(--muted);
-  font-size:13px;
+.search{
+  width:100%;padding:13px;border:1px solid #dce2ff;
+  border-radius:12px;font-size:16px;margin:10px 0;
 }
+footer{text-align:center;padding:15px;color:var(--muted);font-size:13px}
+.small{font-size:13px;color:var(--muted)}
 @media(max-width:600px){
   .tab{flex:1;min-width:40%}
   .card{padding:15px}
@@ -348,8 +226,7 @@ footer{
 <button class="tab" data-tab="game">🎮 الألعاب</button>
 </nav>
 
-<!-- HOME -->
-
+<!-- الصفحة الرئيسية -->
 <section class="panel active" id="home">
 
 <div class="card hero">
@@ -377,9 +254,7 @@ footer{
 <ellipse cx="46" cy="45" rx="11" ry="8" fill="#49bd85"/>
 <ellipse cx="91" cy="43" rx="11" ry="8" fill="#49bd85"/>
 </svg>
-<div class="toto-message" id="totoMessage">
-أهلاً! هيا نتعلم معاً 🌟
-</div>
+<div class="toto-message" id="totoMessage">أهلاً! هيا نتعلم معاً 🌟</div>
 </div>
 </div>
 
@@ -395,7 +270,7 @@ footer{
 <div class="sound-card blue-bg">
 <div class="big">0.85</div>
 <h3>🚀 السرعة الطبيعية</h3>
-<p>نطق إنجليزي طبيعي.</p>
+<p>نطق أقرب إلى السرعة الطبيعية.</p>
 <button class="btn primary" onclick="say('Television. Mission. Vision. Passion.','normal')">استمعي</button>
 </div>
 </div>
@@ -409,37 +284,31 @@ footer{
 <div class="card">
 <h2>🧭 رحلة التعلم</h2>
 <div class="grid">
-<div class="tile">
-<div class="emoji">🔤</div>
-<h3>الحروف</h3>
-<p>نتعرف على الحروف وأصواتها.</p>
-<button class="btn" onclick="openTab('alphabet')">ابدأ</button>
-</div>
-<div class="tile">
-<div class="emoji">📚</div>
-<h3>القواعد</h3>
-<p>نتعلم أسرار النطق.</p>
-<button class="btn" onclick="openTab('rules')">ابدأ</button>
-</div>
-<div class="tile">
-<div class="emoji">🖼️</div>
-<h3>الكلمات</h3>
-<p>كلمات وصور ومعانٍ.</p>
-<button class="btn" onclick="openTab('words')">ابدأ</button>
-</div>
-<div class="tile">
-<div class="emoji">🎮</div>
-<h3>الألعاب</h3>
-<p>اختبر معلوماتك واجمع النجوم.</p>
-<button class="btn" onclick="openTab('game')">ابدأ</button>
-</div>
+<div class="tile"><div class="emoji">🔤</div><h3>الحروف</h3><p>نتعرف على الحروف وأصواتها.</p><button class="btn" onclick="openTab('alphabet')">ابدأ</button></div>
+<div class="tile"><div class="emoji">📚</div><h3>القواعد</h3><p>نتعلم أسرار النطق.</p><button class="btn" onclick="openTab('rules')">ابدأ</button></div>
+<div class="tile"><div class="emoji">🖼️</div><h3>الكلمات</h3><p>كلمات وصور ومعانٍ.</p><button class="btn" onclick="openTab('words')">ابدأ</button></div>
+<div class="tile"><div class="emoji">🎮</div><h3>الألعاب</h3><p>اختبر معلوماتك واجمع النجوم.</p><button class="btn" onclick="openTab('game')">ابدأ</button></div>
 </div>
 </div>
 
+<div class="card">
+<h2>✨ ماذا سنتعلم؟</h2>
+<div class="steps">
+<span class="chip">Alphabet</span>
+<span class="chip">Vowels</span>
+<span class="chip">Consonants</span>
+<span class="chip">SH</span>
+<span class="chip">CH</span>
+<span class="chip">TH</span>
+<span class="chip">TION</span>
+<span class="chip">SION</span>
+<span class="chip">OO</span>
+<span class="chip">EA</span>
+</div>
+</div>
 </section>
 
-<!-- ALPHABET -->
-
+<!-- الحروف -->
 <section class="panel" id="alphabet">
 
 <div class="card">
@@ -452,216 +321,92 @@ footer{
 <h2>🟢 الحروف المتحركة Vowels</h2>
 <p>هذه الحروف الخمسة مهمة جداً في القراءة.</p>
 <div class="grid">
-<div class="sound-card green-bg"><div class="big">A a</div><div class="emoji">🍎</div><b>Apple</b><br><button class="btn green" onclick="say('A. Apple.','slow')">🔊</button></div>
-<div class="sound-card green-bg"><div class="big">E e</div><div class="emoji">🥚</div><b>Egg</b><br><button class="btn green" onclick="say('E. Egg.','slow')">🔊</button></div>
-<div class="sound-card green-bg"><div class="big">I i</div><div class="emoji">🍦</div><b>Ice cream</b><br><button class="btn green" onclick="say('I. Ice cream.','slow')">🔊</button></div>
-<div class="sound-card green-bg"><div class="big">O o</div><div class="emoji">🐙</div><b>Octopus</b><br><button class="btn green" onclick="say('O. Octopus.','slow')">🔊</button></div>
-<div class="sound-card green-bg"><div class="big">U u</div><div class="emoji">☂️</div><b>Umbrella</b><br><button class="btn green" onclick="say('U. Umbrella.','slow')">🔊</button></div>
+<div class="sound-card green-bg"><div class="big">A a</div><div class="big">🍎</div><b>Apple</b><br><button class="btn green" onclick="say('A. Apple.','slow')">🔊 استمع</button></div>
+<div class="sound-card green-bg"><div class="big">E e</div><div class="big">🥚</div><b>Egg</b><br><button class="btn green" onclick="say('E. Egg.','slow')">🔊 استمع</button></div>
+<div class="sound-card green-bg"><div class="big">I i</div><div class="big">🍦</div><b>Ice cream</b><br><button class="btn green" onclick="say('I. Ice cream.','slow')">🔊 استمع</button></div>
+<div class="sound-card green-bg"><div class="big">O o</div><div class="big">🐙</div><b>Octopus</b><br><button class="btn green" onclick="say('O. Octopus.','slow')">🔊 استمع</button></div>
+<div class="sound-card green-bg"><div class="big">U u</div><div class="big">☂️</div><b>Umbrella</b><br><button class="btn green" onclick="say('U. Umbrella.','slow')">🔊 استمع</button></div>
 </div>
 </div>
 
 <div class="card">
 <h2>🔵 الحروف الساكنة Consonants</h2>
 <p>بقية الحروف الإنجليزية تسمى الحروف الساكنة.</p>
-<div class="rule-box english">
-B C D F G H J K L M N P Q R S T V W X Y Z
-</div>
-<button class="btn primary" onclick="say('B C D F G H J K L M N P Q R S T V W X Y Z','slow')">🔊 Listen slowly</button>
+<div class="rule-box english">B C D F G H J K L M N P Q R S T V W X Y Z</div>
+<button class="btn primary" onclick="say('B. C. D. F. G. H. J. K. L. M. N. P. Q. R. S. T. V. W. X. Y. Z.','slow')">🔊 استمع ببطء</button>
 </div>
 
 <div class="card">
 <h2>🎵 الصوت القصير والصوت الطويل</h2>
 <div class="grid">
-<div class="sound-card yellow-bg">
-<h3>Short A</h3>
-<div class="big">/æ/</div>
-<div class="emoji">🐱</div>
-<b>Cat</b>
-<button class="btn yellow" onclick="say('Cat. Apple. Bag.','slow')">🔊 استمع</button>
-</div>
-<div class="sound-card blue-bg">
-<h3>Long A</h3>
-<div class="big">/eɪ/</div>
-<div class="emoji">🍰</div>
-<b>Cake</b>
-<button class="btn primary" onclick="say('Cake. Name. Game.','slow')">🔊 استمع</button>
-</div>
-<div class="sound-card yellow-bg">
-<h3>Short I</h3>
-<div class="big">/ɪ/</div>
-<div class="emoji">🐟</div>
-<b>Fish</b>
-<button class="btn yellow" onclick="say('Fish. Sit. Big.','slow')">🔊 استمع</button>
-</div>
-<div class="sound-card blue-bg">
-<h3>Long I</h3>
-<div class="big">/aɪ/</div>
-<div class="emoji">🪁</div>
-<b>Kite</b>
-<button class="btn primary" onclick="say('Kite. Time. Bike.','slow')">🔊 استمع</button>
+<div class="sound-card yellow-bg"><h3>Short A</h3><div class="big">/æ/</div><div class="big">🐱</div><b>Cat</b><button class="btn yellow" onclick="say('Cat. Apple. Bag.','slow')">🔊 استمع</button></div>
+<div class="sound-card blue-bg"><h3>Long A</h3><div class="big">/eɪ/</div><div class="big">🍰</div><b>Cake</b><button class="btn primary" onclick="say('Cake. Name. Game.','slow')">🔊 استمع</button></div>
+<div class="sound-card yellow-bg"><h3>Short I</h3><div class="big">/ɪ/</div><div class="big">🐟</div><b>Fish</b><button class="btn yellow" onclick="say('Fish. Sit. Big.','slow')">🔊 استمع</button></div>
+<div class="sound-card blue-bg"><h3>Long I</h3><div class="big">/aɪ/</div><div class="big">🪁</div><b>Kite</b><button class="btn primary" onclick="say('Kite. Time. Bike.','slow')">🔊 استمع</button></div>
+<div class="sound-card yellow-bg"><h3>Short O</h3><div class="big">/ɒ/</div><div class="big">🐶</div><b>Dog</b><button class="btn yellow" onclick="say('Dog. Hot. Box.','slow')">🔊 استمع</button></div>
+<div class="sound-card blue-bg"><h3>Long O</h3><div class="big">/oʊ/</div><div class="big">🏠</div><b>Home</b><button class="btn primary" onclick="say('Home. Nose. Rose.','slow')">🔊 استمع</button></div>
 </div>
 </div>
-</div>
-
 </section>
 
-<!-- RULES -->
-
+<!-- القواعد -->
 <section class="panel" id="rules">
-
 <div class="card">
 <h2>📚 مكتبة قواعد النطق</h2>
-<p>كل قاعدة لها صوت وأمثلة وتدريب. اضغط للاستماع.</p>
-<div class="grid">
-
-<div class="tile">
-<div class="emoji">🔊</div>
-<h3>SH</h3>
-<div class="big">/ʃ/</div>
-<p>مثل Ship</p>
-<button class="btn" onclick="showRule('SH')">تعلم القاعدة</button>
-</div>
-
-<div class="tile">
-<div class="emoji">🚂</div>
-<h3>CH</h3>
-<div class="big">/tʃ/</div>
-<p>مثل Chair</p>
-<button class="btn" onclick="showRule('CH')">تعلم القاعدة</button>
-</div>
-
-<div class="tile">
-<div class="emoji">👅</div>
-<h3>TH</h3>
-<div class="big">/θ/ /ð/</div>
-<p>مثل Think و This</p>
-<button class="btn" onclick="showRule('TH')">تعلم القاعدة</button>
-</div>
-
-<div class="tile">
-<div class="emoji">📞</div>
-<h3>PH</h3>
-<div class="big">/f/</div>
-<p>مثل Phone</p>
-<button class="btn" onclick="showRule('PH')">تعلم القاعدة</button>
-</div>
-
-<div class="tile">
-<div class="emoji">⭐</div>
-<h3>TION</h3>
-<div class="big">/ʃən/</div>
-<p>مثل Action</p>
-<button class="btn" onclick="showRule('TION')">تعلم القاعدة</button>
-</div>
-
-<div class="tile">
-<div class="emoji">🐢</div>
-<h3>SION</h3>
-<div class="big">/ʒən/</div>
-<p>مثل Vision</p>
-<button class="btn" onclick="showRule('SION')">تعلم القاعدة</button>
-</div>
-
-<div class="tile">
-<div class="emoji">🌟</div>
-<h3>SSion</h3>
-<div class="big">/ʃən/</div>
-<p>مثل Mission</p>
-<button class="btn" onclick="showRule('SSION')">تعلم القاعدة</button>
-</div>
-
-<div class="tile">
-<div class="emoji">🌈</div>
-<h3>NG</h3>
-<div class="big">/ŋ/</div>
-<p>مثل Sing</p>
-<button class="btn" onclick="showRule('NG')">تعلم القاعدة</button>
-</div>
-
-<div class="tile">
-<div class="emoji">🎈</div>
-<h3>CK</h3>
-<div class="big">/k/</div>
-<p>مثل Duck</p>
-<button class="btn" onclick="showRule('CK')">تعلم القاعدة</button>
-</div>
-
-<div class="tile">
-<div class="emoji">🌙</div>
-<h3>OO</h3>
-<div class="big">/uː/ /ʊ/</div>
-<p>مثل Moon و Book</p>
-<button class="btn" onclick="showRule('OO')">تعلم القاعدة</button>
-</div>
-
-<div class="tile">
-<div class="emoji">🦁</div>
-<h3>AI / AY</h3>
-<div class="big">/eɪ/</div>
-<p>مثل Rain و Day</p>
-<button class="btn" onclick="showRule('AI')">تعلم القاعدة</button>
-</div>
-
-<div class="tile">
-<div class="emoji">🌻</div>
-<h3>EA</h3>
-<div class="big">/iː/</div>
-<p>مثل Sea</p>
-<button class="btn" onclick="showRule('EA')">تعلم القاعدة</button>
-</div>
-
-</div>
+<p>اختَر القاعدة لتتعلم صوتها وأمثلتها وتسمعها مع توتو.</p>
+<input class="search" id="ruleSearch" placeholder="🔍 ابحث عن قاعدة مثل SH أو SION..." oninput="filterRules(this.value)">
+<div class="grid" id="ruleTiles"></div>
 </div>
 
 <div class="card" id="ruleDetails" style="display:none">
 <h2 id="ruleTitle">القاعدة</h2>
 <div id="ruleContent"></div>
-<button class="btn primary" onclick="document.getElementById('ruleDetails').style.display='none'">إغلاق الدرس</button>
+<button class="btn primary" onclick="closeRule()">إغلاق الدرس</button>
 </div>
-
 </section>
 
-<!-- WORDS -->
-
+<!-- الكلمات -->
 <section class="panel" id="words">
-
 <div class="card">
 <h2>🖼️ كلمات صوت /ʒən/</h2>
-<p>استمع إلى الكلمات، وكررها مع توتو.</p>
+<p>استمع إلى الكلمات وكررها مع توتو.</p>
 <div class="wordgrid" id="voicedWords"></div>
 </div>
-
 <div class="card">
 <h2>🌸 كلمات صوت /ʃən/</h2>
 <div class="wordgrid" id="shWords"></div>
 </div>
-
 <div class="card">
 <h2>⭐ كلمات متنوعة</h2>
 <div class="wordgrid" id="otherWords"></div>
 </div>
-
 </section>
 
-<!-- SOUND LAB -->
-
+<!-- المختبر -->
 <section class="panel" id="lab">
-
 <div class="card">
 <h2>🎧 مختبر الأصوات</h2>
 <p>هنا نستمع إلى الأصوات ونقارن بينها.</p>
 <div class="grid">
 <div class="sound-card green-bg">
-<h3>ZHUN</h3>
-<div class="big">/ʒən/</div>
-<p>صوت الجيم الفرنسية تقريباً، مع صوت /ʒ/.</p>
+<h3>ZHUN</h3><div class="big">/ʒən/</div>
+<p>صوت /ʒ/ يشبه صوت الجيم الفرنسية، كما في Vision.</p>
 <button class="btn green" onclick="say('Vision. Decision. Television.','slow')">🔊 أمثلة</button>
 </div>
 <div class="sound-card pink-bg">
-<h3>SHUN</h3>
-<div class="big">/ʃən/</div>
-<p>صوت /ʃ/ كما في كلمة Ship.</p>
+<h3>SHUN</h3><div class="big">/ʃən/</div>
+<p>صوت /ʃ/ مثل بداية كلمة Ship.</p>
 <button class="btn purple" onclick="say('Mission. Passion. Session.','slow')">🔊 أمثلة</button>
+</div>
+<div class="sound-card blue-bg">
+<h3>CH</h3><div class="big">/tʃ/</div>
+<p>مثل صوت بداية كلمة Chair.</p>
+<button class="btn primary" onclick="say('Chair. Chicken. Cheese.','slow')">🔊 أمثلة</button>
+</div>
+<div class="sound-card yellow-bg">
+<h3>TH</h3><div class="big">/θ/ /ð/</div>
+<p>صوتان مختلفان كما في Think وThis.</p>
+<button class="btn yellow" onclick="say('Think. Three. This. Mother.','slow')">🔊 أمثلة</button>
 </div>
 </div>
 <div class="note">
@@ -672,13 +417,11 @@ B C D F G H J K L M N P Q R S T V W X Y Z
 <div class="card">
 <h2>🎼 تحدي المقارنة</h2>
 <div class="steps">
-<span class="chip">Vision</span>
-<span class="chip">Mission</span>
-<span class="chip">Decision</span>
-<span class="chip">Passion</span>
+<span class="chip">Vision</span><span class="chip">Mission</span>
+<span class="chip">Decision</span><span class="chip">Passion</span>
 </div>
-<button class="btn primary" onclick="say('Vision. Mission. Decision. Passion. Vision. Mission.','slow')">🐢 استمع ببطء</button>
-<button class="btn green" onclick="say('Vision. Mission. Decision. Passion. Vision. Mission.','normal')">🚀 استمع طبيعياً</button>
+<button class="btn primary" onclick="say('Vision. Mission. Decision. Passion.','slow')">🐢 استمع ببطء</button>
+<button class="btn green" onclick="say('Vision. Mission. Decision. Passion.','normal')">🚀 استمع طبيعياً</button>
 </div>
 
 <div class="card">
@@ -690,120 +433,676 @@ B C D F G H J K L M N P Q R S T V W X Y Z
 <p class="muted">تعتمد الأصوات المتاحة على جهازك والمتصفح المثبت.</p>
 <button class="btn primary" onclick="loadVoices()">تحديث الأصوات</button>
 <button class="btn green" onclick="say('Hello! I am Toto. Welcome to English learning.','slow')">تجربة الصوت</button>
+<button class="btn purple" onclick="stopSpeech()">إيقاف الصوت</button>
 </div>
-
 </section>
 
-<!-- GAME -->
-
+<!-- الألعاب -->
 <section class="panel" id="game">
-
 <div class="card">
 <h2>🏆 لعبة صائد الأصوات</h2>
 <p>استمع إلى الكلمة، ثم اختر الصوت الذي تسمعه في نهايتها.</p>
-
 <div class="progress"><div class="bar" id="bar"></div></div>
-
 <div class="quizbox">
-<div id="counter">السؤال 1</div>
-<div class="question" id="question">Vision</div>
+<div id="counter">اضغط ابدأ للعب</div>
+<div class="question" id="question">🐢</div>
 <button class="btn green" onclick="repeatQuestion()">🐢 توتو اقرأ الكلمة</button>
-<button class="btn primary" onclick="say(questions[index][0],'normal')">🚀 النطق الطبيعي</button>
-
+<button class="btn primary" onclick="sayCurrentNormal()">🚀 النطق الطبيعي</button>
 <div class="choices" id="choices">
 <button class="choice" onclick="answer('/ʒən/')">/ʒən/</button>
 <button class="choice" onclick="answer('/ʃən/')">/ʃən/</button>
 </div>
-
 <div class="feedback" id="feedback"></div>
+<button class="btn primary" id="startGame" onclick="startGame()">ابدأ اللعبة 🎮</button>
 <button class="btn primary" id="next" onclick="nextQuestion()" style="display:none">السؤال التالي ←</button>
 </div>
 <div id="score" style="text-align:center;font-weight:bold;margin-top:15px"></div>
 </div>
-
 <div class="card">
 <h2>⭐ مكافآت توتو</h2>
 <p>كل إجابة صحيحة تمنحك نجمة. حاول الحصول على عشر نجوم!</p>
 <div class="big" id="stars">⭐ 0</div>
 </div>
-
 </section>
 
 <footer>
-🐢 Toto English Adventure
-<br>
-Learn • Listen • Repeat • Play
-<br>
+🐢 Toto English Adventure<br>
+Learn • Listen • Repeat • Play<br>
 عالم الأصوات، حيث تبدأ مغامرة القراءة!
 </footer>
 
 </main>
 
 <script>
+"use strict";
 
-// =====================================
-// 1. VOICE ENGINE - نظام توتو الصوتي
-// =====================================
+// ==================================
+// 1 - نظام الصوت
+// ==================================
 
-let voices=[];
-let selectedVoice=null;
-let slowSpeed=0.45;
-let talkingTimer=null;
+let voices = [];
+let englishVoices = [];
+let selectedVoice = null;
+let slowSpeed = 0.45;
+let currentUtterance = null;
+
+const speechSupported = "speechSynthesis" in window;
 
 function loadVoices(){
-  if(!('speechSynthesis' in window)){
-    alert('متصفحك لا يدعم القراءة الصوتية.');
-    return;
-  }
+  if(!speechSupported) return;
 
-  voices=speechSynthesis.getVoices();
+  voices = window.speechSynthesis.getVoices();
+  englishVoices = voices.filter(v =>
+    v.lang && v.lang.toLowerCase().startsWith("en")
+  );
 
-  const select=document.getElementById('voiceSelect');
-  const old=select.value;
+  const select = document.getElementById("voiceSelect");
+  if(!select) return;
 
-  select.innerHTML='<option value="">الصوت الافتراضي</option>';
+  const previous = select.value;
+  select.innerHTML = '<option value="">الصوت الافتراضي</option>';
 
-  voices.filter(v=>v.lang.toLowerCase().startsWith('en'))
-  .forEach((v,i)=>{
-    const option=document.createElement('option');
-    option.value=String(i);
-    option.textContent=v.name+' ('+v.lang+')';
+  englishVoices.forEach((voice,index)=>{
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = voice.name + " (" + voice.lang + ")";
     select.appendChild(option);
   });
 
-  select.value=old;
+  if(previous !== "" && Number(previous) < englishVoices.length){
+    select.value = previous;
+    selectedVoice = englishVoices[Number(previous)];
+  }else{
+    select.value = "";
+    selectedVoice = null;
+  }
 }
 
-document.getElementById('voiceSelect').addEventListener('change',function(){
-  selectedVoice=this.value===''?null:voices.filter(v=>v.lang.toLowerCase().startsWith('en'))[Number(this.value)];
+if(speechSupported){
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+document.getElementById("voiceSelect").addEventListener("change",function(){
+  selectedVoice = this.value === ""
+    ? null
+    : englishVoices[Number(this.value)] || null;
 });
 
-if('speechSynthesis' in window){
-  loadVoices();
-  speechSynthesis.onvoiceschanged=loadVoices;
-}
-
 function updateSpeed(value){
-  slowSpeed=Number(value);
-  document.getElementById('speedValue').textContent='سرعة توتو: '+slowSpeed.toFixed(2);
+  slowSpeed = Number(value);
+  document.getElementById("speedValue").textContent =
+    "سرعة توتو: " + slowSpeed.toFixed(2);
 }
 
-function say(text,mode='slow'){
-  if(!('speechSynthesis' in window)){
-    alert('يرجى استخدام متصفح يدعم القراءة الصوتية مثل Chrome.');
+function stopSpeech(){
+  if(speechSupported){
+    window.speechSynthesis.cancel();
+  }
+  const turtle = document.getElementById("turtle");
+  if(turtle) turtle.classList.remove("talking");
+  currentUtterance = null;
+  document.getElementById("totoMessage").textContent = "توقفنا قليلاً! 🌸";
+}
+
+function say(text,mode="slow"){
+  if(!speechSupported){
+    alert("هذا المتصفح لا يدعم القراءة الصوتية. جرّب Google Chrome.");
     return;
   }
 
-  speechSynthesis.cancel();
-  clearTimeout(talkingTimer);
+  if(!text) return;
 
-  const turtle=document.getElementById('turtle');
-  const message=document.getElementById('totoMessage');
+  window.speechSynthesis.cancel();
 
-  turtle.classList.add('talking');
-  message.textContent='🐢 استمع جيداً...';
+  const turtle = document.getElementById("turtle");
+  const message = document.getElementById("totoMessage");
 
-  const utterance=new SpeechSynthesisUtterance(text);
+  turtle.classList.remove("talking");
 
-  utterance.lang='en-US';
-  utterance.rate=mode==='s
+  const utterance = new SpeechSynthesisUtterance(String(text));
+  currentUtterance = utterance;
+
+  utterance.lang = "en-US";
+  utterance.rate = mode === "slow" ? slowSpeed : 0.85;
+  utterance.pitch = 1.05;
+  utterance.volume = 1;
+
+  const voice = selectedVoice ||
+    englishVoices.find(v=>v.lang.toLowerCase()==="en-us") ||
+    englishVoices[0];
+
+  if(voice) utterance.voice = voice;
+
+  utterance.onstart = ()=>{
+    turtle.classList.add("talking");
+    message.textContent = "🐢 استمع جيداً...";
+  };
+
+  utterance.onend = ()=>{
+    turtle.classList.remove("talking");
+    message.textContent = "أحسنت! هل نكرر الكلمة؟ ⭐";
+    currentUtterance = null;
+  };
+
+  utterance.onerror = (event)=>{
+    turtle.classList.remove("talking");
+    if(event.error !== "canceled" && event.error !== "interrupted"){
+      message.textContent = "تعذر تشغيل الصوت. حاول مرة أخرى.";
+    }
+    currentUtterance = null;
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+// ==================================
+// 2 - التنقل
+// ==================================
+
+function openTab(id){
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+
+  const tab = document.querySelector('[data-tab="'+id+'"]');
+  const panel = document.getElementById(id);
+
+  if(!tab || !panel) return;
+
+  tab.classList.add("active");
+  panel.classList.add("active");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".tab").forEach(btn=>{
+  btn.addEventListener("click",()=>openTab(btn.dataset.tab));
+});
+
+// ==================================
+// 3 - الحروف
+// ==================================
+
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+const letterExamples = {
+A:["🍎","Apple"], B:["⚽","Ball"], C:["🐱","Cat"],
+D:["🐶","Dog"], E:["🥚","Egg"], F:["🐟","Fish"],
+G:["🍇","Grapes"], H:["🏠","House"], I:["🍦","Ice cream"],
+J:["🧃","Juice"], K:["🪁","Kite"], L:["🦁","Lion"],
+M:["🌙","Moon"], N:["🥜","Nut"], O:["🐙","Octopus"],
+P:["🐼","Panda"], Q:["👑","Queen"], R:["🌹","Rose"],
+S:["☀️","Sun"], T:["🐢","Turtle"], U:["☂️","Umbrella"],
+V:["🎻","Violin"], W:["🍉","Watermelon"], X:["📦","Box"],
+Y:["🧶","Yarn"], Z:["🦓","Zebra"]
+};
+
+document.getElementById("letters").innerHTML = alphabet.map(letter=>{
+  const item = letterExamples[letter];
+  return `
+  <div class="word">
+    <div class="en" style="font-size:30px">${letter} ${letter.toLowerCase()}</div>
+    <div class="picture">${item[0]}</div>
+    <div>${item[1]}</div>
+    <button class="btn green" onclick="say('${letter}','slow')">🔊 اسم الحرف</button>
+    <button class="btn" onclick="say('${item[1]}','slow')">الكلمة</button>
+  </div>`;
+}).join("");
+
+// ==================================
+// 4 - قواعد النطق
+// ==================================
+
+const rules = {
+SH:{
+title:"SH - صوت الشين",
+sound:"/ʃ/",
+description:"عندما يجتمع الحرفان SH غالباً ينتجان صوتاً واحداً يشبه الشين العربية.",
+examples:[["Ship","🚢","سفينة"],["Sheep","🐑","خروف"],["Fish","🐟","سمكة"],["Brush","🖌️","فرشاة"]],
+tip:"قرّب لسانك من سقف الفم ومرر الهواء."
+},
+CH:{
+title:"CH - صوت /tʃ/",
+sound:"/tʃ/",
+description:"غالباً ينتج CH صوتاً مثل بداية كلمة Chair. وله نطق مختلف في بعض الكلمات مثل School.",
+examples:[["Chair","🪑","كرسي"],["Cheese","🧀","جبن"],["Chicken","🐔","دجاجة"],["School","🏫","مدرسة"]],
+tip:"ابدأ بصوت /t/ ثم أتبعه مباشرة بصوت /ʃ/."
+},
+TH:{
+title:"TH - صوتان مهمان",
+sound:"/θ/ و /ð/",
+description:"يأتي TH بصوت مهموس كما في Think، أو مجهور كما في This.",
+examples:[["Think","💭","يفكر"],["Three","3️⃣","ثلاثة"],["This","👆","هذا"],["Mother","👩","أم"]],
+tip:"ضع طرف اللسان برفق بين الأسنان، ثم أخرج الهواء."
+},
+PH:{
+title:"PH - صوت /f/",
+sound:"/f/",
+description:"غالباً ينتج PH صوت F.",
+examples:[["Phone","📱","هاتف"],["Photo","📷","صورة"],["Elephant","🐘","فيل"],["Dolphin","🐬","دلفين"]],
+tip:"المس الأسنان العلوية بالشفة السفلية ومرر الهواء."
+},
+TION:{
+title:"TION - نهاية شائعة",
+sound:"/ʃən/",
+description:"في كثير من الكلمات تنطق TION مثل /ʃən/.",
+examples:[["Action","🎬","فعل"],["Station","🚉","محطة"],["Nation","🌍","أمة"],["Education","📚","تعليم"]],
+tip:"استمع إلى نهاية الكلمة كوحدة صوتية."
+},
+SION:{
+title:"SION - نهايتان محتملتان",
+sound:"/ʒən/ أو /ʃən/",
+description:"قد تنطق SION بصوت /ʒən/ كما في Vision وDecision، وقد تنطق /ʃən/ في كلمات مثل Expansion وTension. لا توجد قاعدة للحرف المتحرك السابق تضمن النطق في كل كلمة.",
+examples:[["Vision","👁️","رؤية"],["Decision","🤔","قرار"],["Television","📺","تلفزيون"],["Expansion","📈","توسع"],["Tension","😬","توتر"]],
+tip:"تعلم نطق الكلمة كاملة، ولا تعتمد على حرف واحد فقط."
+},
+SSION:{
+title:"SSION - صوت /ʃən/ غالباً",
+sound:"/ʃən/",
+description:"في الكلمات الشائعة التي تنتهي بـ SSION يكون الصوت غالباً /ʃən/.",
+examples:[["Mission","🚀","مهمة"],["Passion","❤️","شغف"],["Session","👥","جلسة"],["Discussion","💬","مناقشة"],["Permission","✅","إذن"]],
+tip:"استمع إلى صوت SH في نهاية الكلمة."
+},
+NG:{
+title:"NG - صوت /ŋ/",
+sound:"/ŋ/",
+description:"يجتمع N وG ليشكلا صوتاً أنفياً في كثير من الكلمات.",
+examples:[["Sing","🎤","يغني"],["King","👑","ملك"],["Ring","💍","خاتم"],["Long","📏","طويل"]],
+tip:"ارفع مؤخرة اللسان باتجاه سقف الحلق، دون إضافة G منفصلة في Sing."
+},
+CK:{
+title:"CK - صوت /k/",
+sound:"/k/",
+description:"يظهر CK غالباً بعد حرف متحرك قصير في نهاية الكلمات.",
+examples:[["Duck","🦆","بطة"],["Clock","⏰","ساعة"],["Back","🔙","خلف"],["Sock","🧦","جورب"]],
+tip:"انطق الصوت /k/ مرة واحدة."
+},
+OO:{
+title:"OO - صوتان شائعان",
+sound:"/uː/ و /ʊ/",
+description:"قد يكون صوت OO طويلاً كما في Moon، أو قصيراً كما في Book.",
+examples:[["Moon","🌙","قمر"],["Food","🍎","طعام"],["Book","📖","كتاب"],["Foot","🦶","قدم"]],
+tip:"قارن بين طول الصوت في Moon وBook."
+},
+AI:{
+title:"AI - صوت /eɪ/",
+sound:"/eɪ/",
+description:"غالباً يعطي AI صوتاً طويلاً مثل اسم حرف A.",
+examples:[["Rain","🌧️","مطر"],["Train","🚆","قطار"],["Paint","🎨","طلاء"],["Wait","⏳","ينتظر"]],
+tip:"استمع إلى الصوت الطويل في وسط الكلمة."
+},
+AY:{
+title:"AY - صوت /eɪ/",
+sound:"/eɪ/",
+description:"غالباً يأتي AY في نهاية الكلمة وينطق مثل اسم حرف A.",
+examples:[["Day","☀️","يوم"],["Play","⚽","يلعب"],["Stay","🧍","يبقى"],["Tray","🍽️","صينية"]],
+tip:"لاحظ موقع AY في نهاية الكلمات."
+},
+EA:{
+title:"EA - أصوات متعددة",
+sound:"/iː/ غالباً",
+description:"غالباً يعطي EA صوتاً طويلاً كما في Sea، لكنه قد يختلف في كلمات أخرى مثل Bread وHead.",
+examples:[["Sea","🌊","بحر"],["Eat","🍽️","يأكل"],["Dream","💭","حلم"],["Bread","🍞","خبز"],["Head","🧠","رأس"]],
+tip:"لاحظ اختلاف النطق بين Sea وBread."
+},
+AIAY:{
+title:"AI و AY - المقارنة",
+sound:"/eɪ/",
+description:"كلاهما يعطي غالباً صوت A الطويل، لكن AI يظهر كثيراً في وسط الكلمة، وAY يظهر كثيراً في نهايتها.",
+examples:[["Rain","🌧️","مطر"],["Train","🚆","قطار"],["Day","☀️","يوم"],["Play","⚽","يلعب"]],
+tip:"قارن بين Rain وDay."
+},
+EE:{
+title:"EE - صوت /iː/",
+sound:"/iː/",
+description:"غالباً ينتج EE صوتاً طويلاً مثل صوت الياء الطويلة.",
+examples:[["Tree","🌳","شجرة"],["Bee","🐝","نحلة"],["Green","🟢","أخضر"],["Sleep","😴","ينام"]],
+tip:"مد الصوت قليلاً عند النطق."
+},
+OOO:{
+title:"OW - صوتان محتملان",
+sound:"/aʊ/ أو /oʊ/",
+description:"قد ينطق OW مثل /aʊ/ في Cow، أو /oʊ/ في Snow.",
+examples:[["Cow","🐄","بقرة"],["Brown","🤎","بني"],["Snow","❄️","ثلج"],["Window","🪟","نافذة"]],
+tip:"انتبه إلى اختلاف النطق بين Cow وSnow."
+},
+OU:{
+title:"OU - أصوات متعددة",
+sound:"/aʊ/ غالباً في بعض الكلمات",
+description:"قد يعطي OU صوتاً مثل House، لكنه يختلف في كلمات مثل Soup وYoung.",
+examples:[["House","🏠","منزل"],["Mouse","🐭","فأر"],["Soup","🍲","حساء"],["Young","👶","صغير"]],
+tip:"تعلم نطق كل كلمة مع أمثلتها."
+},
+AR:{
+title:"AR - صوت /ɑːr/",
+sound:"/ɑːr/",
+description:"في كثير من الكلمات يعطي AR صوتاً مثل Car وStar.",
+examples:[["Car","🚗","سيارة"],["Star","⭐","نجمة"],["Park","🏞️","حديقة"],["Farm","🚜","مزرعة"]],
+tip:"مد الصوت ثم انطق R حسب اللهجة."
+},
+ER:{
+title:"ER - صوت /ər/",
+sound:"/ər/",
+description:"في نهاية كثير من الكلمات يعطي ER صوتاً قريباً من /ər/.",
+examples:[["Teacher","👩‍🏫","معلم"],["Tiger","🐯","نمر"],["Water","💧","ماء"],["Sister","👧","أخت"]],
+tip:"استمع إلى نهاية الكلمات ولا تنطق كل حرف منفصلاً."
+},
+IGH:{
+title:"IGH - صوت /aɪ/",
+sound:"/aɪ/",
+description:"غالباً تعطي IGH صوتاً طويلاً مثل صوت I في كلمة Time.",
+examples:[["Night","🌙","ليل"],["Light","💡","ضوء"],["Right","➡️","صحيح"],["High","⬆️","مرتفع"]],
+tip:"الحروف الثلاثة غالباً تمثل صوتاً واحداً في هذه الكلمات."
+},
+WH:{
+title:"WH - صوت /w/ غالباً",
+sound:"/w/",
+description:"في كثير من الكلمات تنطق WH مثل W، مع اختلافات في كلمات مثل Who.",
+examples:[["What","❓","ماذا"],["When","⏰","متى"],["Where","📍","أين"],["White","⚪","أبيض"],["Who","👤","من"]],
+tip:"تدرب على الكلمات كاملة لأن WH ليست لها قراءة واحدة في كل الكلمات."
+},
+QU:{
+title:"QU - صوت /kw/ غالباً",
+sound:"/kw/",
+description:"غالباً يجتمع Q وU ليعطيا صوتاً قريباً من /kw/.",
+examples:[["Queen","👑","ملكة"],["Quick","⚡","سريع"],["Question","❓","سؤال"],["Quiet","🤫","هادئ"]],
+tip:"انطق الصوتين متصلين دون فصل كبير."
+},
+KN:{
+title:"KN - حرف K صامت",
+sound:"/n/",
+description:"في بداية كلمات كثيرة يكون K صامتاً، ويُنطق N فقط.",
+examples:[["Knee","🦵","ركبة"],["Knife","🔪","سكين"],["Know","🧠","يعرف"],["Knock","🚪","يطرق"]],
+tip:"لا تنطق K في بداية هذه الكلمات."
+},
+WR:{
+title:"WR - حرف W صامت",
+sound:"/r/",
+description:"في بداية كلمات كثيرة يكون W صامتاً وينطق R.",
+examples:[["Write","✍️","يكتب"],["Wrong","❌","خطأ"],["Wrist","⌚","رسغ"],["Wrap","🎁","يلف"]],
+tip:"ابدأ بصوت R ولا تنطق W."
+},
+TCH:{
+title:"TCH - صوت /tʃ/",
+sound:"/tʃ/",
+description:"في كلمات كثيرة يمثل TCH صوتاً واحداً مثل CH.",
+examples:[["Watch","⌚","ساعة"],["Catch","🧤","يمسك"],["Match","⚽","مباراة"],["Kitchen","🍳","مطبخ"]],
+tip:"استمع إلى الصوت الواحد في نهاية الكلمة."
+},
+DGE:{
+title:"DGE - صوت /dʒ/",
+sound:"/dʒ/",
+description:"في كلمات كثيرة يعطي DGE صوتاً قريباً من ج الإنجليزية في كلمة Jam.",
+examples:[["Bridge","🌉","جسر"],["Badge","🏅","شارة"],["Judge","⚖️","قاضٍ"],["Edge","📐","حافة"]],
+tip:"انطق الصوت كصوت واحد متصل."
+},
+LE:{
+title:"LE - نهاية الكلمات",
+sound:"/əl/ غالباً",
+description:"في كلمات كثيرة تأتي LE في النهاية بعد حرف ساكن، وتنتج مقطعاً خفيفاً.",
+examples:[["Apple","🍎","تفاحة"],["Table","🪑","طاولة"],["Little","🤏","صغير"],["Purple","💜","بنفسجي"]],
+tip:"استمع إلى المقطع الأخير في الكلمة."
+}
+};
+
+function renderRuleTiles(){
+  const container = document.getElementById("ruleTiles");
+  container.innerHTML = Object.keys(rules).map(key=>`
+    <div class="tile" data-rule="${key}">
+      <div class="emoji">🔤</div>
+      <h3>${key}</h3>
+      <div class="big">${rules[key].sound}</div>
+      <p>${rules[key].title}</p>
+      <button class="btn" onclick="showRule('${key}')">تعلم القاعدة</button>
+    </div>
+  `).join("");
+}
+
+function filterRules(value){
+  const term = value.trim().toLowerCase();
+  document.querySelectorAll("#ruleTiles .tile").forEach(tile=>{
+    tile.style.display = tile.textContent.toLowerCase().includes(term)
+      ? "" : "none";
+  });
+}
+
+function showRule(key){
+  const r = rules[key];
+  if(!r) return;
+
+  document.getElementById("ruleTitle").textContent = r.title;
+
+  document.getElementById("ruleContent").innerHTML = `
+    <div class="big">${r.sound}</div>
+    <div class="rule-box">${r.description}</div>
+    <div class="note">🐢 نصيحة توتو: ${r.tip}</div>
+    <h3>أمثلة مصورة</h3>
+    <div class="wordgrid">
+      ${r.examples.map(w=>`
+        <div class="word">
+          <div class="picture">${w[1]}</div>
+          <div class="en">${w[0]}</div>
+          <div class="ar">${w[2]}</div>
+          <button class="btn green" onclick="say('${w[0]}','slow')">🐢 ببطء</button>
+          <button class="btn" onclick="say('${w[0]}','normal')">🚀 طبيعي</button>
+        </div>
+      `).join("")}
+    </div>
+    <button class="btn primary" onclick="say('${r.examples.map(w=>w[0]).join(". ")}','slow')">
+      🐢 توتو تقرأ الأمثلة كلها
+    </button>
+  `;
+
+  document.getElementById("ruleDetails").style.display = "block";
+  document.getElementById("ruleDetails").scrollIntoView({behavior:"smooth"});
+}
+
+function closeRule(){
+  document.getElementById("ruleDetails").style.display = "none";
+}
+
+// ==================================
+// 5 - مكتبة الكلمات
+// ==================================
+
+const voiced = [
+["Television","📺","تلفزيون"],
+["Vision","👁️","رؤية"],
+["Decision","🤔","قرار"],
+["Division","➗","تقسيم"],
+["Revision","📚","مراجعة"],
+["Occasion","🎉","مناسبة"],
+["Conclusion","💡","استنتاج"],
+["Explosion","💥","انفجار"]
+];
+
+const sh = [
+["Mission","🚀","مهمة"],
+["Passion","❤️","شغف"],
+["Session","👥","جلسة"],
+["Discussion","💬","مناقشة"],
+["Permission","✅","إذن"],
+["Admission","🎓","قبول"],
+["Profession","👩‍⚕️","مهنة"],
+["Possession","📦","امتلاك"]
+];
+
+const other = [
+["Ship","🚢","سفينة"],
+["Chair","🪑","كرسي"],
+["Phone","📱","هاتف"],
+["Think","💭","يفكر"],
+["Moon","🌙","قمر"],
+["Book","📖","كتاب"],
+["Rain","🌧️","مطر"],
+["Bread","🍞","خبز"],
+["Night","🌙","ليل"],
+["Tree","🌳","شجرة"],
+["House","🏠","منزل"],
+["Queen","👑","ملكة"]
+];
+
+function renderWords(id,data){
+  document.getElementById(id).innerHTML = data.map(w=>`
+    <div class="word">
+      <div class="picture">${w[1]}</div>
+      <div class="en">${w[0]}</div>
+      <div class="ar">${w[2]}</div>
+      <button class="btn green" onclick="say('${w[0]}','slow')">🐢 ببطء</button>
+      <button class="btn" onclick="say('${w[0]}','normal')">🚀 طبيعي</button>
+    </div>
+  `).join("");
+}
+
+renderWords("voicedWords",voiced);
+renderWords("shWords",sh);
+renderWords("otherWords",other);
+
+// ==================================
+// 6 - لعبة صائد الأصوات
+// ==================================
+
+const questions = [
+["Vision","/ʒən/"],
+["Mission","/ʃən/"],
+["Decision","/ʒən/"],
+["Passion","/ʃən/"],
+["Television","/ʒən/"],
+["Session","/ʃən/"],
+["Division","/ʒən/"],
+["Discussion","/ʃən/"],
+["Revision","/ʒən/"],
+["Permission","/ʃən/"]
+];
+
+let index = 0;
+let score = 0;
+let locked = true;
+let gameStarted = false;
+
+function startGame(){
+  index = 0;
+  score = 0;
+  locked = false;
+  gameStarted = true;
+
+  document.getElementById("stars").textContent = "⭐ 0";
+  document.getElementById("score").textContent = "";
+  document.getElementById("startGame").style.display = "none";
+  document.getElementById("choices").style.display = "flex";
+  document.getElementById("next").style.display = "none";
+
+  showQuestion();
+}
+
+function showQuestion(){
+  if(index >= questions.length) return;
+
+  document.getElementById("question").textContent = questions[index][0];
+  document.getElementById("counter").textContent =
+    "السؤال " + (index+1) + " من " + questions.length;
+
+  document.getElementById("bar").style.width =
+    (index / questions.length * 100) + "%";
+
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("next").style.display = "none";
+  document.getElementById("choices").style.display = "flex";
+
+  locked = false;
+
+  document.querySelectorAll(".choice").forEach(btn=>{
+    btn.disabled = false;
+  });
+
+  // لا يبدأ الصوت تلقائياً عند فتح التطبيق.
+}
+
+function repeatQuestion(){
+  if(!gameStarted || index >= questions.length) return;
+  say(questions[index][0],"slow");
+}
+
+function sayCurrentNormal(){
+  if(!gameStarted || index >= questions.length) return;
+  say(questions[index][0],"normal");
+}
+
+function answer(sound){
+  if(locked || !gameStarted || index >= questions.length) return;
+
+  locked = true;
+
+  document.querySelectorAll(".choice").forEach(btn=>{
+    btn.disabled = true;
+  });
+
+  const correct = sound === questions[index][1];
+
+  if(correct){
+    score++;
+    document.getElementById("feedback").textContent =
+      "🌟 أحسنت! إجابة صحيحة!";
+    document.getElementById("totoMessage").textContent =
+      "رائع! لقد حصلت على نجمة ⭐";
+    say("Excellent! That is correct!","normal");
+  }else{
+    document.getElementById("feedback").textContent =
+      "💛 الإجابة الصحيحة هي " + questions[index][1];
+    say(
+      "Good try! The correct answer is " +
+      (questions[index][1] === "/ʒən/" ? "Zhun" : "Shun"),
+      "slow"
+    );
+  }
+
+  document.getElementById("stars").textContent = "⭐ " + score;
+  document.getElementById("score").textContent = "مجموع النجوم: " + score;
+  document.getElementById("next").style.display = "inline-block";
+}
+
+function nextQuestion(){
+  if(!gameStarted) return;
+
+  index++;
+
+  if(index >= questions.length){
+    finishGame();
+    return;
+  }
+
+  showQuestion();
+}
+
+function finishGame(){
+  locked = true;
+  gameStarted = false;
+
+  document.getElementById("question").textContent = "🎉 انتهت اللعبة!";
+  document.getElementById("counter").textContent = "النتيجة النهائية";
+  document.getElementById("choices").style.display = "none";
+  document.getElementById("feedback").textContent =
+    "حصلت على " + score + " من " + questions.length + " نجوم!";
+  document.getElementById("next").style.display = "none";
+  document.getElementById("startGame").style.display = "inline-block";
+  document.getElementById("startGame").textContent = "العب مرة أخرى 🔄";
+  document.getElementById("bar").style.width = "100%";
+
+  say("Congratulations! You finished the game. You got " + score + " stars!","normal");
+}
+
+// ==================================
+// 7 - التهيئة
+// ==================================
+
+renderRuleTiles();
+
+// إعداد اللعبة دون تشغيل صوت تلقائي
+document.getElementById("question").textContent = "🐢";
+document.getElementById("choices").style.display = "none";
+document.getElementById("next").style.display = "none";
+document.getElementById("startGame").style.display = "inline-block";
+
+</script>
+</body>
+</html>
