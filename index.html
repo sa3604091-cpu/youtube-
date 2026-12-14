@@ -1,128 +1,922 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مغامرة SION | تعلّم الإنجليزية</title>
+<title>مغامرة SION | English Learning Adventure</title>
+
 <style>
-:root{--ink:#182344;--muted:#65708d;--blue:#4567e8;--purple:#8057d8;--mint:#dff8ee;--yellow:#fff2bf;--pink:#ffe2ec;--bg:#f5f7ff;--white:#fff;--shadow:0 12px 35px #25366b12}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f4f7ff,#fbf5ff);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
-header{background:linear-gradient(115deg,#405fe0,#8656d8);color:white;padding:25px 18px 30px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
-header:after{content:"";position:absolute;width:180px;height:180px;border:25px solid #ffffff18;border-radius:50%;left:-45px;top:-65px}
-.top{max-width:980px;margin:auto;position:relative;z-index:1}.tag{font-size:12px;background:#ffffff25;padding:7px 12px;border-radius:30px;display:inline-block}
-h1{font-size:clamp(27px,5vw,42px);margin:15px 0 7px}header p{margin:0;line-height:1.8;color:#f0edff}
-main{max-width:980px;margin:20px auto;padding:0 14px 35px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{border:0;border-radius:14px;padding:12px 17px;background:white;color:var(--ink);font-weight:bold;box-shadow:var(--shadow);cursor:pointer}.tab.active{background:var(--ink);color:white}
-.panel{display:none}.panel.active{display:block}
-.card{background:white;border-radius:22px;padding:20px;margin:14px 0;box-shadow:var(--shadow);border:1px solid #edf0fa}
-h2{font-size:22px;margin:0 0 12px}h3{margin:8px 0;font-size:18px}
-.rule{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.sound{padding:17px;border-radius:18px;min-height:170px}.sound.voiced{background:var(--mint)}.sound.sh{background:var(--pink)}
-.big{font-size:30px;font-weight:900;direction:ltr;text-align:center;margin:9px 0}.sub{text-align:center;color:var(--muted);font-size:13px}
-.visual{height:94px;display:flex;align-items:center;justify-content:center;gap:12px}
-.wordgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
-.word{background:#f8f9ff;border:1px solid #e9edff;border-radius:16px;padding:12px;text-align:center}
-.word .en{font-size:21px;font-weight:bold;direction:ltr}.word .ar{font-size:13px;color:var(--muted);margin-top:5px}
-.word button,.action{border:0;background:#e9edff;color:#3049bb;border-radius:10px;padding:8px 11px;margin-top:9px;cursor:pointer;font-weight:bold}
-.note{background:var(--yellow);padding:14px;border-radius:15px;line-height:1.8;margin-top:12px}
-.steps{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.chip{background:#eef0ff;color:#3549a5;border-radius:12px;padding:9px 12px;font-weight:bold;direction:ltr}
-.quizbox{background:#f7f8ff;padding:18px;border-radius:18px;text-align:center}.question{font-size:24px;font-weight:bold;direction:ltr;margin:14px}.choices{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.choice{border:2px solid #dce2ff;background:white;padding:12px 18px;border-radius:13px;font-weight:bold;cursor:pointer}.choice:hover{border-color:var(--blue)}.feedback{min-height:30px;margin:12px;font-weight:bold}
-.progress{height:10px;background:#e9edfa;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#39b98c,#4d6be8);transition:.3s}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
-svg{max-width:100%}
-@media(max-width:600px){.rule{grid-template-columns:1fr}.sound{min-height:145px}.card{padding:16px}.tab{flex:1}}
+:root{
+--ink:#182344;
+--muted:#65708d;
+--blue:#4567e8;
+--purple:#8057d8;
+--mint:#dff8ee;
+--yellow:#fff2bf;
+--pink:#ffe2ec;
+--bg:#f5f7ff;
+--white:#fff;
+--shadow:0 12px 35px #25366b12;
+}
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:linear-gradient(135deg,#f4f7ff,#fbf5ff);
+font-family:Tahoma,Arial,sans-serif;
+color:var(--ink);
+}
+
+header{
+background:linear-gradient(115deg,#405fe0,#8656d8);
+color:white;
+padding:25px 18px 30px;
+border-radius:0 0 30px 30px;
+position:relative;
+overflow:hidden;
+}
+
+header:after{
+content:"";
+position:absolute;
+width:180px;
+height:180px;
+border:25px solid #ffffff18;
+border-radius:50%;
+left:-45px;
+top:-65px;
+}
+
+.top{
+max-width:980px;
+margin:auto;
+position:relative;
+z-index:1;
+}
+
+.tag{
+font-size:12px;
+background:#ffffff25;
+padding:7px 12px;
+border-radius:30px;
+display:inline-block;
+}
+
+h1{
+font-size:clamp(27px,5vw,42px);
+margin:15px 0 7px;
+}
+
+header p{
+margin:0;
+line-height:1.8;
+color:#f0edff;
+}
+
+main{
+max-width:980px;
+margin:20px auto;
+padding:0 14px 35px;
+}
+
+.tabs{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin:16px 0;
+}
+
+.tab{
+border:0;
+border-radius:14px;
+padding:12px 17px;
+background:white;
+color:var(--ink);
+font-weight:bold;
+box-shadow:var(--shadow);
+cursor:pointer;
+}
+
+.tab.active{
+background:var(--ink);
+color:white;
+}
+
+.panel{display:none}
+.panel.active{display:block}
+
+.card{
+background:white;
+border-radius:22px;
+padding:20px;
+margin:14px 0;
+box-shadow:var(--shadow);
+border:1px solid #edf0fa;
+}
+
+h2{font-size:22px;margin:0 0 12px}
+h3{margin:8px 0;font-size:18px}
+
+.rule{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.sound{
+padding:17px;
+border-radius:18px;
+min-height:170px;
+text-align:center;
+}
+
+.sound.voiced{background:var(--mint)}
+.sound.sh{background:var(--pink)}
+
+.big{
+font-size:30px;
+font-weight:900;
+direction:ltr;
+text-align:center;
+margin:9px 0;
+}
+
+.sub{
+text-align:center;
+color:var(--muted);
+font-size:13px;
+}
+
+.visual{
+height:94px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+}
+
+.wordgrid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+gap:10px;
+}
+
+.word{
+background:#f8f9ff;
+border:1px solid #e9edff;
+border-radius:16px;
+padding:12px;
+text-align:center;
+}
+
+.word .en{
+font-size:21px;
+font-weight:bold;
+direction:ltr;
+}
+
+.word .ar{
+font-size:13px;
+color:var(--muted);
+margin-top:5px;
+}
+
+button{font-family:inherit}
+
+.word button,.action,.audio-btn{
+border:0;
+background:#e9edff;
+color:#3049bb;
+border-radius:10px;
+padding:9px 12px;
+margin-top:9px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.audio-btn{
+background:#e5f7ef;
+color:#16815d;
+}
+
+button:hover{
+filter:brightness(.96);
+transform:translateY(-1px);
+}
+
+.note{
+background:var(--yellow);
+padding:14px;
+border-radius:15px;
+line-height:1.8;
+margin-top:12px;
+}
+
+.steps{
+display:flex;
+gap:8px;
+align-items:center;
+flex-wrap:wrap;
+margin:12px 0;
+}
+
+.chip{
+background:#eef0ff;
+color:#3549a5;
+border-radius:12px;
+padding:9px 12px;
+font-weight:bold;
+direction:ltr;
+}
+
+.quizbox{
+background:#f7f8ff;
+padding:18px;
+border-radius:18px;
+text-align:center;
+}
+
+.question{
+font-size:26px;
+font-weight:bold;
+direction:ltr;
+margin:14px;
+}
+
+.choices{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.choice{
+border:2px solid #dce2ff;
+background:white;
+padding:12px 18px;
+border-radius:13px;
+font-weight:bold;
+cursor:pointer;
+direction:ltr;
+}
+
+.feedback{
+min-height:35px;
+margin:12px;
+font-weight:bold;
+}
+
+.progress{
+height:10px;
+background:#e9edfa;
+border-radius:20px;
+overflow:hidden;
+}
+
+.bar{
+height:100%;
+width:0;
+background:linear-gradient(90deg,#39b98c,#4d6be8);
+transition:.3s;
+}
+
+.lesson-box{
+background:#f8f8ff;
+border-radius:16px;
+padding:16px;
+margin-top:12px;
+line-height:2;
+}
+
+.lesson-box p{
+margin:7px 0;
+}
+
+.english{
+direction:ltr;
+text-align:left;
+font-weight:bold;
+}
+
+footer{
+text-align:center;
+color:var(--muted);
+font-size:12px;
+padding:10px;
+}
+
+@media(max-width:600px){
+.rule{grid-template-columns:1fr}
+.sound{min-height:145px}
+.card{padding:16px}
+.tab{flex:1}
+}
 </style>
 </head>
+
 <body>
-<header><div class="top">
-<span class="tag">🌟 English mini-adventure</span>
+
+<header>
+<div class="top">
+<span class="tag">🌟 English Mini Adventure</span>
 <h1>مغامرة SION</h1>
-<p>هيا نكتشف صوت نهاية الكلمة، ونسمعها، ونلعب حتى نتقنها!</p>
-</div></header>
+<p>هيا نكتشف أصوات نهاية الكلمات، ونسمعها، ونتعلم الإنجليزية باللعب! 🎧</p>
+<br>
+<button class="audio-btn" onclick="speakLesson()">
+🎧 Listen to the whole lesson
+</button>
+</div>
+</header>
+
 <main>
+
 <nav class="tabs">
 <button class="tab active" data-tab="learn">📚 تعلّم القاعدة</button>
 <button class="tab" data-tab="words">🖼️ كلمات بالصور</button>
+<button class="tab" data-tab="sounds">🔊 عالم الأصوات</button>
 <button class="tab" data-tab="game">🎮 اختبر نفسك</button>
 </nav>
 
+<!-- LEARNING SECTION -->
+
 <section id="learn" class="panel active">
+
 <div class="card">
-<h2>👂 عندنا صوتان مشهوران لنهاية SION</h2>
+<h2>👂 First: Meet the Two Sounds</h2>
+
+<button class="audio-btn" onclick="speakText('First, we will learn two sounds. Listen carefully and repeat.')">
+🔊 Listen to the instructions
+</button>
+
 <div class="rule">
+
 <div class="sound voiced">
+
 <div class="visual">
-<svg viewBox="0 0 130 90" width="130" aria-label="طفلة تتحدث"><circle cx="65" cy="28" r="19" fill="#f4c7a1"/><path d="M45 27 Q44 2 67 8 Q88 8 85 29" fill="#533b32"/><path d="M37 88 Q38 49 65 49 Q92 49 94 88" fill="#4e76e8"/><path d="M57 35 Q65 42 73 35" stroke="#8b4e4e" stroke-width="2" fill="none"/><path d="M90 12 Q110 2 116 18" stroke="#8057d8" stroke-width="3" fill="none"/><path d="M108 7 L117 18 L104 20" fill="none" stroke="#8057d8" stroke-width="3"/></svg>
+<svg viewBox="0 0 130 90" width="130">
+<circle cx="65" cy="28" r="19" fill="#f4c7a1"/>
+<path d="M45 27 Q44 2 67 8 Q88 8 85 29" fill="#533b32"/>
+<path d="M37 88 Q38 49 65 49 Q92 49 94 88" fill="#4e76e8"/>
+<path d="M57 35 Q65 42 73 35" stroke="#8b4e4e" stroke-width="2" fill="none"/>
+<path d="M90 12 Q110 2 116 18" stroke="#8057d8" stroke-width="3" fill="none"/>
+</svg>
 </div>
-<div class="big">/ʒən/</div><div class="sub">صوت قريب من «ژَن»</div>
-<h3 style="text-align:center">مثل: Television</h3>
+
+<div class="big">/ʒən/</div>
+<div class="sub">صوت قريب من ژَن</div>
+
+<h3>Sound One</h3>
+<h3>Television</h3>
+
+<button class="audio-btn" onclick="speakText('Television')">
+🔊 Listen
+</button>
+
+<button class="action" onclick="speakSound('voiced')">
+Listen and Repeat
+</button>
+
 </div>
+
 <div class="sound sh">
+
 <div class="visual">
-<svg viewBox="0 0 130 90" width="130" aria-label="طفل يهمس"><circle cx="58" cy="29" r="19" fill="#f4c7a1"/><path d="M39 27 Q39 5 60 8 Q80 8 78 29" fill="#533b32"/><path d="M30 88 Q31 49 58 49 Q85 49 86 88" fill="#e77b9d"/><path d="M50 36 Q58 41 66 36" stroke="#8b4e4e" stroke-width="2" fill="none"/><path d="M84 28 q13 -9 22 0 M88 38 q12 -7 20 0" stroke="#d85b88" stroke-width="3" fill="none"/></svg>
+<svg viewBox="0 0 130 90" width="130">
+<circle cx="58" cy="29" r="19" fill="#f4c7a1"/>
+<path d="M39 27 Q39 5 60 8 Q80 8 78 29" fill="#533b32"/>
+<path d="M30 88 Q31 49 58 49 Q85 49 86 88" fill="#e77b9d"/>
+<path d="M50 36 Q58 41 66 36" stroke="#8b4e4e" stroke-width="2" fill="none"/>
+<path d="M84 28 q13 -9 22 0 M88 38 q12 -7 20 0" stroke="#d85b88" stroke-width="3" fill="none"/>
+</svg>
 </div>
-<div class="big">/ʃən/</div><div class="sub">صوت «شَن»</div>
-<h3 style="text-align:center">مثل: Mission</h3>
+
+<div class="big">/ʃən/</div>
+<div class="sub">صوت شَن</div>
+
+<h3>Sound Two</h3>
+<h3>Mission</h3>
+
+<button class="audio-btn" onclick="speakText('Mission')">
+🔊 Listen
+</button>
+
+<button class="action" onclick="speakSound('sh')">
+Listen and Repeat
+</button>
+
 </div>
 </div>
-<div class="note"><b>تذكّر:</b> لا يكفي أن ننظر إلى الحرف المتحرك قبل SION لنحدد الصوت دائمًا. توجد أنماط شائعة، لكن توجد كلمات يجب حفظ نطقها. استمع إلى الكلمة وتدرّب عليها.</div>
+
+<div class="note">
+<b>💡 Remember:</b>
+لا يكفي أن ننظر إلى الحرف المتحرك قبل SION لتحديد الصوت دائمًا. توجد أنماط شائعة، لكن توجد كلمات يجب حفظ نطقها.
 </div>
+</div>
+
 <div class="card">
-<h2>🔎 كيف أميّز؟</h2>
-<div class="steps"><span class="chip">Television</span><span>←</span><span class="chip">/ʒən/</span></div>
-<div class="steps"><span class="chip">Mission</span><span>←</span><span class="chip">/ʃən/</span></div>
-<p style="line-height:1.9;color:var(--muted)">في كلمات كثيرة تنتهي بـ <b>SION</b> يكون الصوت /ʒən/، بينما كلمات شائعة تنتهي بـ <b>SSION</b> يكون صوتها /ʃən/. هذه علامة مساعدة وليست قانونًا بلا استثناءات.</p>
+
+<h2>🔤 Second: Learn the Endings</h2>
+
+<div class="rule">
+
+<div class="sound voiced">
+<h2>SION</h2>
+<div class="big">ZHUN</div>
+<p>استمع إلى المقطع الصغير.</p>
+
+<button class="audio-btn" onclick="speakText('Zhun')">
+🔊 Listen to SION sound
+</button>
 </div>
+
+<div class="sound sh">
+<h2>SSION</h2>
+<div class="big">SHUN</div>
+<p>استمع إلى المقطع الصغير.</p>
+
+<button class="audio-btn" onclick="speakText('Shun')">
+🔊 Listen to SSION sound
+</button>
+</div>
+
+</div>
+
+<div class="note">
+انتبه: المقطع المكتوب وحده لا يحدد النطق دائمًا؛ نستخدم كلمات حقيقية لسماع الصوت الصحيح.
+</div>
+</div>
+
+<div class="card">
+<h2>🔎 Third: Listen to Examples</h2>
+
+<div class="steps">
+<span class="chip">Television</span>
+<span>←</span>
+<span class="chip">/ʒən/</span>
+<button class="action" onclick="speakText('Television')">🔊</button>
+</div>
+
+<div class="steps">
+<span class="chip">Mission</span>
+<span>←</span>
+<span class="chip">/ʃən/</span>
+<button class="action" onclick="speakText('Mission')">🔊</button>
+</div>
+
+<div class="lesson-box">
+<p class="english">SION often sounds like /ʒən/.</p>
+<button class="action" onclick="speakText('SION often sounds like zhun.')">🔊 Listen</button>
+
+<p class="english">SSION often sounds like /ʃən/.</p>
+<button class="action" onclick="speakText('SSION often sounds like shun.')">🔊 Listen</button>
+
+<p class="english">Listen carefully and repeat the words.</p>
+<button class="action" onclick="speakText('Listen carefully and repeat the words.')">🔊 Listen</button>
+</div>
+</div>
+
+<div class="card">
+<h2>🎤 Practice Speaking</h2>
+
+<p>استمع إلى الجملة الإنجليزية ثم كررها بنفسك.</p>
+
+<div class="lesson-box">
+<p class="english">Hello! Welcome to the SION adventure.</p>
+<button class="action" onclick="speakText('Hello! Welcome to the SION adventure.')">🔊</button>
+
+<p class="english">Listen carefully.</p>
+<button class="action" onclick="speakText('Listen carefully.')">🔊</button>
+
+<p class="english">Repeat after me.</p>
+<button class="action" onclick="speakText('Repeat after me.')">🔊</button>
+
+<p class="english">Great job! You are learning English.</p>
+<button class="action" onclick="speakText('Great job! You are learning English.')">🔊</button>
+</div>
+</div>
+
 </section>
+
+<!-- WORDS SECTION -->
 
 <section id="words" class="panel">
+
 <div class="card">
-<h2>🟢 كلمات بصوت /ʒən/</h2>
-<p style="color:var(--muted)">اضغط زر 🔊 لسماع الكلمة بالإنجليزية.</p>
+<h2>🟢 Words with /ʒən/</h2>
+<p>اضغط على زر الاستماع لسماع كل كلمة.</p>
 <div class="wordgrid" id="voicedWords"></div>
 </div>
+
 <div class="card">
-<h2>🌸 كلمات بصوت /ʃən/</h2>
+<h2>🌸 Words with /ʃən/</h2>
+<p>استمع إلى الكلمات وكرر نطقها.</p>
 <div class="wordgrid" id="shWords"></div>
 </div>
+
 </section>
 
+<!-- SOUND SECTION -->
+
+<section id="sounds" class="panel">
+
+<div class="card">
+<h2>🎧 Sound Laboratory</h2>
+<p>اضغط على الصوت الذي تريد سماعه.</p>
+
+<div class="rule">
+
+<div class="sound voiced">
+<div class="big">/ʒən/</div>
+<h3>ZHUN SOUND</h3>
+<button class="audio-btn" onclick="speakText('Zhun')">🔊 Hear the sound</button>
+<button class="action" onclick="speakText('Vision. Decision. Television.')">🔊 Hear examples</button>
+</div>
+
+<div class="sound sh">
+<div class="big">/ʃən/</div>
+<h3>SHUN SOUND</h3>
+<button class="audio-btn" onclick="speakText('Shun')">🔊 Hear the sound</button>
+<button class="action" onclick="speakText('Mission. Passion. Session.')">🔊 Hear examples</button>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<h2>🎼 Listen to Both Sounds</h2>
+
+<button class="audio-btn" onclick="speakText('Vision. Mission. Decision. Passion. Television. Session.')">
+🔊 Play all examples
+</button>
+
+<button class="action" onclick="speakText('Zhun. Shun. Zhun. Shun.')">
+🔊 Compare the sounds
+</button>
+</div>
+
+</section>
+
+<!-- GAME SECTION -->
+
 <section id="game" class="panel">
+
 <div class="card">
 <h2>🏆 لعبة صائد الأصوات</h2>
-<p style="color:var(--muted)">اقرأ الكلمة، ثم اختر الصوت الذي تسمعه في نهايتها.</p>
-<div class="progress"><div class="bar" id="bar"></div></div>
+
+<p>اقرأ الكلمة، واستمع إليها، ثم اختر الصوت الصحيح.</p>
+
+<button class="audio-btn" onclick="speakInstructions()">
+🔊 Listen to game instructions
+</button>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
 <div class="quizbox">
-<div id="counter">السؤال 1 من 10</div>
+
+<div id="counter">Question 1 of 10</div>
+
 <div class="question" id="question">Television</div>
+
+<button class="audio-btn" onclick="repeatQuestion()">
+🔊 Repeat the word
+</button>
+
 <div class="choices">
 <button class="choice" onclick="answer('/ʒən/')">/ʒən/</button>
 <button class="choice" onclick="answer('/ʃən/')">/ʃən/</button>
 </div>
+
 <div class="feedback" id="feedback"></div>
-<button class="action" id="next" onclick="nextQuestion()" style="display:none">السؤال التالي ←</button>
+
+<button class="action" id="next" onclick="nextQuestion()" style="display:none">
+Next Question →
+</button>
+
 </div>
+
 <div id="score" style="text-align:center;font-weight:bold;margin-top:15px"></div>
+
 </div>
 </section>
-<footer>تعلم صغير كل يوم يصنع فرقًا كبيرًا ✨</footer>
+
+<footer>
+English Mini Adventure ✨
+<br>
+Learn • Listen • Repeat • Play
+</footer>
+
 </main>
+
 <script>
+
+// =================================
+// 1. ENGLISH VOICE SYSTEM
+// =================================
+
+let currentUtterance = null;
+
+function speakText(text,rate=0.82){
+
+if(!('speechSynthesis' in window)){
+alert('Audio is not supported in this browser.');
+return;
+}
+
+speechSynthesis.cancel();
+
+currentUtterance = new SpeechSynthesisUtterance(text);
+
+currentUtterance.lang='en-US';
+currentUtterance.rate=rate;
+currentUtterance.pitch=1;
+
+let voices=speechSynthesis.getVoices();
+
+let voice=
+voices.find(v=>v.lang.toLowerCase()==='en-us') ||
+voices.find(v=>v.lang.toLowerCase().startsWith('en'));
+
+if(voice){
+currentUtterance.voice=voice;
+}
+
+speechSynthesis.speak(currentUtterance);
+}
+
+// =================================
+// 2. SPEAK THE WHOLE LESSON
+// =================================
+
+function speakLesson(){
+
+speakText(
+'Hello everyone! Welcome to the SION adventure. '+
+'Today we will learn two sounds. '+
+'The first sound is zhun. '+
+'Listen: Television. Vision. Decision. '+
+'The second sound is shun. '+
+'Listen: Mission. Passion. Session. '+
+'Now listen carefully and repeat after me. '+
+'Great job!'
+);
+}
+
+function speakSound(type){
+
+if(type==='voiced'){
+speakText('Zhun. Television. Vision. Decision.');
+}else{
+speakText('Shun. Mission. Passion. Session.');
+}
+}
+
+function speakInstructions(){
+
+speakText(
+'Welcome to the sound hunter game. '+
+'Listen to the word. '+
+'Choose the correct sound. '+
+'Good luck!'
+);
+}
+
+// =================================
+// 3. WORD DATABASE
+// =================================
+
 const voiced=[
-['Television','تلفزيون'],['Vision','رؤية'],['Decision','قرار'],['Division','تقسيم'],['Evasion','مراوغة'],['Occasion','مناسبة'],['Persuasion','إقناع'],['Explosion','انفجار'],['Conclusion','استنتاج'],['Revision','مراجعة']
+['Television','تلفزيون'],
+['Vision','رؤية'],
+['Decision','قرار'],
+['Division','تقسيم'],
+['Evasion','مراوغة'],
+['Occasion','مناسبة'],
+['Persuasion','إقناع'],
+['Explosion','انفجار'],
+['Conclusion','استنتاج'],
+['Revision','مراجعة']
 ];
+
 const sh=[
-['Mission','مهمة'],['Passion','شغف'],['Session','جلسة'],['Discussion','مناقشة'],['Permission','إذن'],['Admission','قبول'],['Commission','عمولة / لجنة'],['Possession','امتلاك'],['Profession','مهنة'],['Confession','اعتراف'],['Expression','تعبير'],['Impression','انطباع']
+['Mission','مهمة'],
+['Passion','شغف'],
+['Session','جلسة'],
+['Discussion','مناقشة'],
+['Permission','إذن'],
+['Admission','قبول'],
+['Commission','لجنة / عمولة'],
+['Possession','امتلاك'],
+['Profession','مهنة'],
+['Confession','اعتراف'],
+['Expression','تعبير'],
+['Impression','انطباع']
 ];
-function renderWords(id,arr){document.getElementById(id).innerHTML=arr.map(([en,ar])=>`<div class="word"><div class="en">${en}</div><div class="ar">${ar}</div><button onclick="speak('${en.replace(/'/g,"")}')">🔊 استمع</button></div>`).join('')}
-renderWords('voicedWords',voiced);renderWords('shWords',sh);
-function speak(word){if(!('speechSynthesis'in window)){alert('خاصية الصوت غير متاحة في هذا المتصفح');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=.82;speechSynthesis.speak(u)}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
-const questions=[['Television','/ʒən/'],['Mission','/ʃən/'],['Decision','/ʒən/'],['Passion','/ʃən/'],['Vision','/ʒən/'],['Session','/ʃən/'],['Explosion','/ʒən/'],['Discussion','/ʃən/'],['Occasion','/ʒən/'],['Permission','/ʃən/']];
-let index=0,score=0,locked=false;
-function show(){document.getElementById('question').textContent=questions[index][0];document.getElementById('counter').textContent=`السؤال ${index+1} من ${questions.length}`;document.getElementById('bar').style.width=(index/questions.length*100)+'%';document.getElementById('feedback').textContent='';document.getElementById('next').style.display='none';locked=false;speak(questions[index][0])}
-function answer(sound){if(locked)return;locked=true;let ok=sound===questions[index][1];if(ok)score++;document.getElementById('feedback').textContent=ok?'🌟 أحسنت! إجابة صحيحة':'💛 محاولة جميلة! الإجابة الصحيحة '+questions[index][1];document.getElementById('next').style.display='inline-block';document.getElementById('score').textContent='النجوم: '+score+' ⭐'}
-function nextQuestion(){index++;if(index>=questions.length){document.getElementById('question').textContent='انتهت اللعبة! 🎉';document.querySelector('.choices').style.display='none';document.getElementById('counter').textContent='النتيجة النهائية';document.getElementById('feedback').textContent=`حصلت على ${score} من ${questions.length} نجوم!`;document.getElementById('next').textContent='العب مرة أخرى';document.getElementById('next').onclick=()=>location.reload();document.getElementById('bar').style.width='100%';return}show()}
+
+// =================================
+// 4. DISPLAY WORDS
+// =================================
+
+function renderWords(id,arr){
+
+document.getElementById(id).innerHTML=
+arr.map(([en,ar])=>`
+
+<div class="word">
+
+<div class="en">${en}</div>
+
+<div class="ar">${ar}</div>
+
+<button onclick="speakText('${en}')">
+🔊 Listen
+</button>
+
+<button onclick="speakText('${en}',0.65)">
+🐢 Slow
+</button>
+
+</div>
+
+`).join('');
+
+}
+
+renderWords('voicedWords',voiced);
+renderWords('shWords',sh);
+
+// =================================
+// 5. TABS
+// =================================
+
+document.querySelectorAll('.tab').forEach(button=>{
+
+button.addEventListener('click',()=>{
+
+document.querySelectorAll('.tab,.panel')
+.forEach(x=>x.classList.remove('active'));
+
+button.classList.add('active');
+
+document.getElementById(button.dataset.tab)
+.classList.add('active');
+
+});
+
+});
+
+// =================================
+// 6. QUIZ
+// =================================
+
+const questions=[
+['Television','/ʒən/'],
+['Mission','/ʃən/'],
+['Decision','/ʒən/'],
+['Passion','/ʃən/'],
+['Vision','/ʒən/'],
+['Session','/ʃən/'],
+['Explosion','/ʒən/'],
+['Discussion','/ʃən/'],
+['Occasion','/ʒən/'],
+['Permission','/ʃən/']
+];
+
+let index=0;
+let score=0;
+let locked=false;
+
+function show(){
+
+document.getElementById('question').textContent=
+questions[index][0];
+
+document.getElementById('counter').textContent=
+`Question ${index+1} of ${questions.length}`;
+
+document.getElementById('bar').style.width=
+(index/questions.length*100)+'%';
+
+document.getElementById('feedback').textContent='';
+
+document.getElementById('next').style.display='none';
+
+document.querySelector('.choices').style.display='flex';
+
+locked=false;
+
+speakText(questions[index][0]);
+
+}
+
+function repeatQuestion(){
+
+speakText(questions[index][0]);
+}
+
+function answer(sound){
+
+if(locked)return;
+
+locked=true;
+
+let correct=sound===questions[index][1];
+
+if(correct){
+
+score++;
+
+document.getElementById('feedback').textContent=
+'🌟 Correct! Excellent work!';
+
+speakText('Correct! Excellent work!');
+
+}else{
+
+document.getElementById('feedback').textContent=
+'💛 Try again next time! The correct answer is '+questions[index][1];
+
+speakText('Try again next time. The correct answer is '+(questions[index][1]==='/ʒən/'?'Zhun':'Shun'));
+
+}
+
+document.getElementById('next').style.display='inline-block';
+
+document.getElementById('score').textContent=
+'Stars: '+score+' ⭐';
+
+}
+
+function nextQuestion(){
+
+index++;
+
+if(index>=questions.length){
+
+document.getElementById('question').textContent=
+'Game Over! 🎉';
+
+document.getElementById('counter').textContent=
+'Final Score';
+
+document.querySelector('.choices').style.display='none';
+
+document.getElementById('feedback').textContent=
+'You got '+score+' out of '+questions.length+' stars!';
+
+document.getElementById('next').textContent=
+'Play Again';
+
+document.getElementById('next').onclick=restartGame;
+
+document.getElementById('bar').style.width='100%';
+
+speakText(
+'Game over! Congratulations! '+
+'You got '+score+' out of '+questions.length+' stars!'
+);
+
+return;
+}
+
 show();
+
+}
+
+function restartGame(){
+
+index=0;
+score=0;
+locked=false;
+
+document.getElementById('score').textContent='';
+document.getElementById('next').textContent='Next Question →';
+document.getElementById('next').onclick=nextQuestion;
+
+show();
+
+}
+
+show();
+
+// =================================
+// 7. VOICE INITIALIZATION
+// =================================
+
+if('speechSynthesis' in window){
+
+speechSynthesis.getVoices();
+
+speechSynthesis.onvoiceschanged=function(){
+speechSynthesis.getVoices();
+};
+
+}
+
 </script>
-</body></html>
+
+</body>
+  </html>
+  
